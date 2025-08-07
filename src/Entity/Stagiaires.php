@@ -26,7 +26,7 @@ class Stagiaires
     private ?string $email = null;
 
     #[ORM\Column]
-    private ?int $tel = null;
+    private ?int $telephone= null;
 
     #[ORM\Column(length: 255)]
     private ?string $etablissement = null;
@@ -45,6 +45,9 @@ class Stagiaires
 
     #[ORM\Column(length: 255)]
     private ?string $mail = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $status = null;
 
     public function __construct()
     {
@@ -92,14 +95,14 @@ class Stagiaires
         return $this;
     }
 
-    public function getTel(): ?int
+    public function gettelphone(): ?int
     {
-        return $this->tel;
+        return $this->telephone;
     }
 
-    public function setTel(int $tel): static
+    public function settelephone(int $telephone): static
     {
-        $this->tel = $tel;
+        $this->telephone = $telephone;
 
         return $this;
     }
@@ -166,6 +169,18 @@ class Stagiaires
                 $livrable->setStagiaire(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getStatus(): ?string
+    {
+        return $this->status;
+    }
+
+    public function setStatus(string $status): static
+    {
+        $this->status = $status;
 
         return $this;
     }

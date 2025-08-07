@@ -25,13 +25,13 @@ class Stages
     
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
-    private ?\DateTime $date_d = null;
+    private ?\DateTime $date_debut = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
-    private ?\DateTime $date_f = null;
+    private ?\DateTime $date_fin = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $encadrant = null;
+    private ?string $encadreur = null;
 
     /**
      * @var Collection<int, Livrables>
@@ -80,36 +80,36 @@ class Stages
 
     public function getDateD(): ?\DateTime
     {
-        return $this->date_d;
+        return $this->date_debut;
     }
 
-    public function setDateD(\DateTime $date_d): static
+    public function setDateD(\DateTime $date_debut): static
     {
-        $this->date_d = $date_d;
+        $this->date_debut = $date_debut;
 
         return $this;
     }
 
     public function getDateF(): ?\DateTime
     {
-        return $this->date_f;
+        return $this->date_fin;
     }
 
-    public function setDateF(\DateTime $date_f): static
+    public function setDateF(\DateTime $date_fin): static
     {
-        $this->date_f = $date_f;
+        $this->date_fin = $date_fin;
 
         return $this;
     }
 
-    public function getEncadrant(): ?string
+    public function getEncadreur(): ?string
     {
-        return $this->encadrant;
+        return $this->encadreur;
     }
 
-    public function setEncadrant(string $encadrant): static
+    public function setEncadreur(string $encadreur): static
     {
-        $this->encadrant = $encadrant;
+        $this->encadreur = $encadreur;
 
         return $this;
     }
