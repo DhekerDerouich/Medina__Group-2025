@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Stages index{% endblock %}
+
+{% block body %}
+    <h1>Stages index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Titre</th>
+                <th>Description</th>
+                <th>Tech</th>
+                <th>Date_d</th>
+                <th>Date_f</th>
+                <th>Encadrant</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for stage in stages %}
+            <tr>
+                <td>{{ stage.id }}</td>
+                <td>{{ stage.titre }}</td>
+                <td>{{ stage.description }}</td>
+                <td>{{ stage.tech }}</td>
+                <td>{{ stage.dateD ? stage.dateD|date('Y-m-d') : '' }}</td>
+                <td>{{ stage.dateF ? stage.dateF|date('Y-m-d') : '' }}</td>
+                <td>{{ stage.encadrant }}</td>
+                <td>
+                    <a href="{{ path('app_stages_show', {'id': stage.id}) }}">show</a>
+                    <a href="{{ path('app_stages_edit', {'id': stage.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="8">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_stages_new') }}">Create new</a>
+{% endblock %}

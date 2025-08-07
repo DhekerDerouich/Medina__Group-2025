@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Livrables index{% endblock %}
+
+{% block body %}
+    <h1>Livrables index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Titre</th>
+                <th>Date_ajout</th>
+                <th>Url</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for livrable in livrables %}
+            <tr>
+                <td>{{ livrable.id }}</td>
+                <td>{{ livrable.titre }}</td>
+                <td>{{ livrable.dateAjout ? livrable.dateAjout|date('Y-m-d') : '' }}</td>
+                <td>{{ livrable.url }}</td>
+                <td>
+                    <a href="{{ path('app_livrables_show', {'id': livrable.id}) }}">show</a>
+                    <a href="{{ path('app_livrables_edit', {'id': livrable.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_livrables_new') }}">Create new</a>
+{% endblock %}

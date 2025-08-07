@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Stages{% endblock %}
+
+{% block body %}
+    <h1>Stages</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ stage.id }}</td>
+            </tr>
+            <tr>
+                <th>Titre</th>
+                <td>{{ stage.titre }}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>{{ stage.description }}</td>
+            </tr>
+            <tr>
+                <th>Tech</th>
+                <td>{{ stage.tech }}</td>
+            </tr>
+            <tr>
+                <th>Date_d</th>
+                <td>{{ stage.dateD ? stage.dateD|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Date_f</th>
+                <td>{{ stage.dateF ? stage.dateF|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Encadrant</th>
+                <td>{{ stage.encadrant }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_stages_index') }}">back to list</a>
+
+    <a href="{{ path('app_stages_edit', {'id': stage.id}) }}">edit</a>
+
+    {{ include('stages/_delete_form.html.twig') }}
+{% endblock %}
