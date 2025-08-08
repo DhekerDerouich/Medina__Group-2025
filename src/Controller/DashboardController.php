@@ -8,10 +8,10 @@ use Symfony\Component\Routing\Annotation\Route;
 
 final class DashboardController extends AbstractController
 {
-    #[Route('/dashboard', name: 'app_dashboard')]
+    #[Route('/dashboard', name: 'app_dashboard_admin')]
     public function index(): Response
     {
-        return $this->render('dashboard/dashboard.html.twig', [
+        return $this->render('dashboard/index.html.twig', [
             'controller_name' => 'DashboardController',
         ]);
     }

@@ -54,11 +54,11 @@ class UserAuthenticator extends AbstractLoginFormAuthenticator
         if (in_array('ROLE_ADMIN', $token->getUser()->getRoles())) {
             return new RedirectResponse($this->urlGenerator->generate('app_dashboard_admin'));
         }
-        if (in_array('ROLE_USER', $token->getUser()->getRoles())) {
+        /*if (in_array('ROLE_USER', $token->getUser()->getRoles())) {
             return new RedirectResponse($this->urlGenerator->generate('app_dashboard_user'));
     
     
-        }
+        }*/
     }
 
 

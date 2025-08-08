@@ -22,7 +22,7 @@ final class StagiairesController extends AbstractController
         ]);
     }
 
-    #[Route('/new', name: 'app_stagiaires_new', methods: ['GET', 'POST'])]
+    #[Route('/addstagiaire', name: 'app_stagiaires_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $stagiaire = new Stagiaires();
@@ -42,7 +42,7 @@ final class StagiairesController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_stagiaires_show', methods: ['GET'])]
+    #[Route('/list_stagiaire/{id}', name: 'app_stagiaires_show', methods: ['GET'])]
     public function show(Stagiaires $stagiaire): Response
     {
         return $this->render('stagiaires/show.html.twig', [
@@ -50,7 +50,7 @@ final class StagiairesController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/edit', name: 'app_stagiaires_edit', methods: ['GET', 'POST'])]
+    #[Route('/edit_stagiaire/{id}/', name: 'app_stagiaires_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Stagiaires $stagiaire, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(StagiairesType::class, $stagiaire);
@@ -68,7 +68,7 @@ final class StagiairesController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_stagiaires_delete', methods: ['POST'])]
+    #[Route('/delete_stagiaire{id}', name: 'app_stagiaires_delete', methods: ['POST'])]
     public function delete(Request $request, Stagiaires $stagiaire, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete'.$stagiaire->getId(), $request->getPayload()->getString('_token'))) {

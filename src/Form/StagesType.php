@@ -14,10 +14,10 @@ class StagesType extends AbstractType
         $builder
             ->add('titre')
             ->add('description')
-            ->add('tech')
+            
             ->add('date_d')
             ->add('date_f')
-            ->add('encadrant')
+            ->add('encadreur')
         ;
     }
 

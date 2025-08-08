@@ -43,8 +43,8 @@ class Stagiaires
     #[ORM\OneToMany(targetEntity: Livrables::class, mappedBy: 'stagiaire')]
     private Collection $livrables;
 
-    #[ORM\Column(length: 255)]
-    private ?string $mail = null;
+    
+    
 
     #[ORM\Column(length: 255)]
     private ?string $status = null;
@@ -95,12 +95,12 @@ class Stagiaires
         return $this;
     }
 
-    public function gettelphone(): ?int
+    public function getTelephone(): ?int
     {
         return $this->telephone;
     }
 
-    public function settelephone(int $telephone): static
+    public function setTelephone(int $telephone): static
     {
         $this->telephone = $telephone;
 

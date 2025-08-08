@@ -17,6 +17,9 @@ class UserType extends AbstractType
             ->add('password')
             ->add('nom')
             ->add('prenom')
+            ->add('telephone')
+            ->add('status')
+            ->add('cin')
         ;
     }
 

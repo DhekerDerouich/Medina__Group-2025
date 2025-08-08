@@ -15,10 +15,11 @@ class StagiairesType extends AbstractType
             ->add('nom')
             ->add('prenom')
             ->add('email')
-            ->add('tel')
+            ->add('telephone')
             ->add('etablissement')
             ->add('date_creation')
             ->add('remarque')
+            ->add('status') 
         ;
     }
 
