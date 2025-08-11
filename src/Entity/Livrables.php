@@ -16,14 +16,14 @@ class Livrables
     #[ORM\Column]
     private ?int $id = null;
 
+    #[ORM\Column(type: Types::DATE_MUTABLE)]
+    private ?\DateTimeInterface $date_ajout = null;
+
     #[ORM\Column(length: 255)]
     private ?string $titre = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
-    private ?\DateTime $date_ajout = null;
-
     #[ORM\Column(length: 255)]
-    private ?string $url = null;
+    private ?string $typeFichier = null;
 
     #[ORM\ManyToOne(inversedBy: 'livrables')]
     private ?Stagiaires $stagiaire = null;
@@ -31,11 +31,29 @@ class Livrables
     #[ORM\ManyToOne(inversedBy: 'livrables')]
     private ?Stages $stage = null;
 
-   
+    #[ORM\OneToMany(mappedBy: 'livrable', targetEntity: LivrableFichier::class, cascade: ['persist', 'remove'], orphanRemoval: true)]
+    private Collection $fichiers;
+
+    public function __construct()
+    {
+        $this->fichiers = new ArrayCollection();
+        $this->date_ajout = new \DateTimeImmutable();
+    }
 
     public function getId(): ?int
     {
         return $this->id;
+    }
+
+    public function getDateAjout(): ?\DateTimeInterface
+    {
+        return $this->date_ajout;
+    }
+
+    public function setDateAjout(\DateTimeInterface $date_ajout): static
+    {
+        $this->date_ajout = $date_ajout;
+        return $this;
     }
 
     public function getTitre(): ?string
@@ -46,31 +64,17 @@ class Livrables
     public function setTitre(string $titre): static
     {
         $this->titre = $titre;
-
         return $this;
     }
 
-    public function getDateAjout(): ?\DateTime
+    public function getTypeFichier(): ?string
     {
-        return $this->date_ajout;
+        return $this->typeFichier;
     }
 
-    public function setDateAjout(\DateTime $date_ajout): static
+    public function setTypeFichier(string $typeFichier): static
     {
-        $this->date_ajout = $date_ajout;
-
-        return $this;
-    }
-
-    public function getUrl(): ?string
-    {
-        return $this->url;
-    }
-
-    public function setUrl(string $url): static
-    {
-        $this->url = $url;
-
+        $this->typeFichier = $typeFichier;
         return $this;
     }
 
@@ -82,7 +86,6 @@ class Livrables
     public function setStagiaire(?Stagiaires $stagiaire): static
     {
         $this->stagiaire = $stagiaire;
-
         return $this;
     }
 
@@ -94,10 +97,33 @@ class Livrables
     public function setStage(?Stages $stage): static
     {
         $this->stage = $stage;
-
         return $this;
     }
 
-   
+    /**
+     * @return Collection<int, LivrableFichier>
+     */
+    public function getFichiers(): Collection
+    {
+        return $this->fichiers;
+    }
 
+    public function addFichier(LivrableFichier $fichier): static
+    {
+        if (!$this->fichiers->contains($fichier)) {
+            $this->fichiers->add($fichier);
+            $fichier->setLivrable($this);
+        }
+        return $this;
+    }
+
+    public function removeFichier(LivrableFichier $fichier): static
+    {
+        if ($this->fichiers->removeElement($fichier)) {
+            if ($fichier->getLivrable() === $this) {
+                $fichier->setLivrable(null);
+            }
+        }
+        return $this;
+    }
 }

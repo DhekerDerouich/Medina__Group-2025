@@ -7,6 +7,8 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use App\Entity\Livrables;
+
 
 #[ORM\Entity(repositoryClass: StagesRepository::class)]
 class Stages
@@ -78,24 +80,24 @@ class Stages
 
    
 
-    public function getDateD(): ?\DateTime
+    public function getDateDebut(): ?\DateTime
     {
         return $this->date_debut;
     }
 
-    public function setDateD(\DateTime $date_debut): static
+    public function setDateDebut(\DateTime $date_debut): static
     {
         $this->date_debut = $date_debut;
 
         return $this;
     }
 
-    public function getDateF(): ?\DateTime
+    public function getDateFin(): ?\DateTime
     {
         return $this->date_fin;
     }
 
-    public function setDateF(\DateTime $date_fin): static
+    public function setDateFin(\DateTime $date_fin): static
     {
         $this->date_fin = $date_fin;
 

@@ -1,45 +1,74 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Stages index{% endblock %}
+{% block title %}Liste des Stages{% endblock %}
 
 {% block body %}
-    <h1>Stages index</h1>
-
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Titre</th>
-                <th>Description</th>
-                
-                <th>Date_d</th>
-                <th>Date_f</th>
-                <th>Encadrant</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for stage in stages %}
-            <tr>
-                <td>{{ stage.id }}</td>
-                <td>{{ stage.titre }}</td>
-                <td>{{ stage.description }}</td>
-                
-                <td>{{ stage.dateD ? stage.dateD|date('Y-m-d') : '' }}</td>
-                <td>{{ stage.dateF ? stage.dateF|date('Y-m-d') : '' }}</td>
-                <td>{{ stage.encadrant }}</td>
-                <td>
-                    <a href="{{ path('app_stages_show', {'id': stage.id}) }}">show</a>
-                    <a href="{{ path('app_stages_edit', {'id': stage.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="8">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-
-    <a href="{{ path('app_stages_new') }}">Create new</a>
+<div class="container-fluid mt-3">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h1 class="card-title">Liste des Stages</h1>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <a href="{{ path('app_stages_new') }}" class="btn btn-primary">
+                            <i class="fa fa-plus"></i> Créer un nouveau stage
+                        </a>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Titre</th>
+                                    <th>Description</th>
+                                    <th>Département</th>
+                                    <th>Date Début</th>
+                                    <th>Date Fin</th>
+                                    <th>Encadreur</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for stage in stages %}
+                                <tr>
+                                    <td>{{ stage.titre }}</td>
+                                    <td>{{ stage.description|u.truncate(50, '...') }}</td>
+                                    <td>{{ stage.departement }}</td>
+                                    <td>{{ stage.dateDebut ? stage.dateDebut|date('d/m/Y') : '' }}</td>
+                                    <td>{{ stage.dateFin ? stage.dateFin|date('d/m/Y') : '' }}</td>
+                                    <td>{{ stage.encadreur }}</td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <a href="{{ path('app_stages_show', {'id': stage.id}) }}" 
+                                               class="btn btn-info btn-sm" title="Voir">
+                                                <i class="fa fa-eye"></i>
+                                            </a>
+                                            <a href="{{ path('app_stages_edit', {'id': stage.id}) }}" 
+                                               class="btn btn-primary btn-sm" title="Modifier">
+                                                <i class="fa fa-edit"></i>
+                                            </a>
+                                            <form method="post" action="{{ path('app_stages_delete', {'id': stage.id}) }}" 
+                                                  onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce stage?');"
+                                                  style="display: inline-block">
+                                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ stage.id) }}">
+                                                <button class="btn btn-danger btn-sm" title="Supprimer">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="7" class="text-center">Aucun stage enregistré</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}

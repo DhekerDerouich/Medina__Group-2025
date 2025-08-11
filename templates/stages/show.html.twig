@@ -19,18 +19,22 @@
                 <th>Description</th>
                 <td>{{ stage.description }}</td>
             </tr>
+             <tr>
+                <th>Departement</th>
+                <td>{{ stage.departement }}</td>
+            </tr>
             
             <tr>
                 <th>Date_d</th>
-                <td>{{ stage.dateD ? stage.dateD|date('Y-m-d') : '' }}</td>
+                <td>{{ stage.dateDebut ? stage.dateDebut|date('Y-m-d') : '' }}</td>
             </tr>
             <tr>
                 <th>Date_f</th>
-                <td>{{ stage.dateF ? stage.dateF|date('Y-m-d') : '' }}</td>
+                <td>{{ stage.dateFin ? stage.dateFin|date('Y-m-d') : '' }}</td>
             </tr>
             <tr>
-                <th>Encadrant</th>
-                <td>{{ stage.encadrant }}</td>
+                <th>Encadreur</th>
+                <td>{{ stage.encadreur }}</td>
             </tr>
         </tbody>
     </table>

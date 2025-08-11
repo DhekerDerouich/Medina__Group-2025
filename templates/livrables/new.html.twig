@@ -1,11 +1,14 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Livrables{% endblock %}
+{% block title %}Nouveau Livrable{% endblock %}
 
 {% block body %}
-    <h1>Create new Livrables</h1>
+<h1>Ajouter des livrables pour {{ stagiaire.nom }} {{ stagiaire.prenom }}</h1>
 
-    {{ include('livrables/_form.html.twig') }}
+{{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
+    {{ form_widget(form) }}
+    <button type="submit" class="btn btn-primary">Envoyer</button>
+{{ form_end(form) }}
 
-    <a href="{{ path('app_livrables_index') }}">back to list</a>
+<a href="{{ path('app_stagiaires_index') }}" class="btn btn-secondary">Retour à la liste</a>
 {% endblock %}

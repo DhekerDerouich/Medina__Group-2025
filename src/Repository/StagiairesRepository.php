@@ -11,6 +11,22 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class StagiairesRepository extends ServiceEntityRepository
 {
+    public function findLatest(): ?Stagiaires
+{
+    return $this->createQueryBuilder('s')
+        ->orderBy('s.date_creation', 'DESC')
+        ->setMaxResults(1)
+        ->getQuery()
+        ->getOneOrNullResult();
+}
+
+// Optionnel : Pour les requêtes paginées
+public function findAllQuery(): Query
+{
+    return $this->createQueryBuilder('s')
+    ->orderBy('s.date_creation', 'DESC')
+        ->getQuery();
+}
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Stagiaires::class);
