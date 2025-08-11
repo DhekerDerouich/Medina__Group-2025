@@ -4,6 +4,9 @@ namespace App\Form;
 
 use App\Entity\Stages;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\DateType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -12,12 +15,32 @@ class StagesType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('titre')
-            ->add('description')
-            ->add('departement')
-            ->add('date_debut')
-            ->add('date_fin')
-            ->add('encadreur')
+            ->add('titre', TextType::class, [
+                'label' => 'Titre',
+                'required' => true,
+            ])
+            ->add('description', TextareaType::class, [
+                'label' => 'Description',
+                'required' => true,
+            ])
+            ->add('departement', TextType::class, [
+                'label' => 'Département',
+                'required' => true,
+            ])
+            ->add('date_debut', DateType::class, [
+                'label' => 'Date de début',
+                'widget' => 'single_text',
+                'required' => true,
+            ])
+            ->add('date_fin', DateType::class, [
+                'label' => 'Date de fin',
+                'widget' => 'single_text',
+                'required' => true,
+            ])
+            ->add('encadreur', TextType::class, [
+                'label' => 'Encadreur',
+                'required' => true,
+            ])
         ;
     }
 

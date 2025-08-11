@@ -7,8 +7,11 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[ORM\Entity(repositoryClass: StagiairesRepository::class)]
+#[UniqueEntity(fields: ['email'], message: 'Cet email est déjà utilisé.')]
 class Stagiaires
 {
     #[ORM\Id]
@@ -17,24 +20,36 @@ class Stagiaires
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Le nom est obligatoire.')]
+    #[Assert\Length(min: 2, max: 255, minMessage: 'Le nom doit contenir au moins {{ limit }} caractères.', maxMessage: 'Le nom ne peut pas dépasser {{ limit }} caractères.')]
     private ?string $nom = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Le prénom est obligatoire.')]
+    #[Assert\Length(min: 2, max: 255, minMessage: 'Le prénom doit contenir au moins {{ limit }} caractères.', maxMessage: 'Le prénom ne peut pas dépasser {{ limit }} caractères.')]
     private ?string $prenom = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'L\'email est obligatoire.')]
+    #[Assert\Email(message: 'L\'email {{ value }} n\'est pas valide.')]
     private ?string $email = null;
 
     #[ORM\Column]
-    private ?int $telephone= null;
+    #[Assert\Positive(message: 'Le numéro de téléphone doit être un entier positif.')]
+    #[Assert\Regex(pattern: '/^\d{10}$/', message: 'Le numéro de téléphone doit contenir exactement 10 chiffres.')]
+    private ?int $telephone = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'L\'établissement est obligatoire.')]
+    #[Assert\Length(min: 2, max: 255, minMessage: 'L\'établissement doit contenir au moins {{ limit }} caractères.', maxMessage: 'L\'établissement ne peut pas dépasser {{ limit }} caractères.')]
     private ?string $etablissement = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
+    #[Assert\NotBlank(message: 'La date de création est obligatoire.')]
     private ?\DateTime $date_creation = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Length(max: 255, maxMessage: 'La remarque ne peut pas dépasser {{ limit }} caractères.')]
     private ?string $remarque = null;
 
     /**
@@ -43,10 +58,9 @@ class Stagiaires
     #[ORM\OneToMany(targetEntity: Livrables::class, mappedBy: 'stagiaire')]
     private Collection $livrables;
 
-    
-    
-
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Le statut est obligatoire.')]
+    #[Assert\Choice(choices: ['actif', 'inactif'], message: 'Le statut doit être "actif" ou "inactif".')]
     private ?string $status = null;
 
     public function __construct()
@@ -67,7 +81,6 @@ class Stagiaires
     public function setNom(string $nom): static
     {
         $this->nom = $nom;
-
         return $this;
     }
 
@@ -79,7 +92,6 @@ class Stagiaires
     public function setPrenom(string $prenom): static
     {
         $this->prenom = $prenom;
-
         return $this;
     }
 
@@ -91,7 +103,6 @@ class Stagiaires
     public function setEmail(string $email): static
     {
         $this->email = $email;
-
         return $this;
     }
 
@@ -100,10 +111,9 @@ class Stagiaires
         return $this->telephone;
     }
 
-    public function setTelephone(int $telephone): static
+    public function setTelephone(?int $telephone): static
     {
         $this->telephone = $telephone;
-
         return $this;
     }
 
@@ -115,7 +125,6 @@ class Stagiaires
     public function setEtablissement(string $etablissement): static
     {
         $this->etablissement = $etablissement;
-
         return $this;
     }
 
@@ -127,7 +136,6 @@ class Stagiaires
     public function setDateCreation(\DateTime $date_creation): static
     {
         $this->date_creation = $date_creation;
-
         return $this;
     }
 
@@ -136,10 +144,9 @@ class Stagiaires
         return $this->remarque;
     }
 
-    public function setRemarque(string $remarque): static
+    public function setRemarque(?string $remarque): static
     {
         $this->remarque = $remarque;
-
         return $this;
     }
 
@@ -157,19 +164,16 @@ class Stagiaires
             $this->livrables->add($livrable);
             $livrable->setStagiaire($this);
         }
-
         return $this;
     }
 
     public function removeLivrable(Livrables $livrable): static
     {
         if ($this->livrables->removeElement($livrable)) {
-            // set the owning side to null (unless already changed)
             if ($livrable->getStagiaire() === $this) {
                 $livrable->setStagiaire(null);
             }
         }
-
         return $this;
     }
 
@@ -181,11 +185,6 @@ class Stagiaires
     public function setStatus(string $status): static
     {
         $this->status = $status;
-
         return $this;
     }
-
-   
-
-   
 }
