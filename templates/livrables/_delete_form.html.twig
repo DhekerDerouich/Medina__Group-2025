@@ -1,4 +1,4 @@
-<form method="post" action="{{ path('app_livrables_delete', {'id': id}) }}" onsubmit="return confirm('Êtes-vous sûr ?');">
-    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ id) }}">
+<form method="post" action="{{ path('app_livrables_delete', {'id': livrable.id}) }}" onsubmit="return confirm('Êtes-vous sûr ?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ livrable.id) }}">
     <button class="btn">Supprimer</button>
 </form>

@@ -62,7 +62,7 @@
                                 <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
                                 <button class="btn login-form__btn submit w-100" type="submit">Connexion</button>
                         
-                                <a href="" class="text-primary">Mot de passe oublié? </a>
+                                <a href="{{ path ('app_forgot_password_request' )}}" class="text-primary">Mot de passe oublié? </a>
                             </form>
                         </div>
                     </div>
