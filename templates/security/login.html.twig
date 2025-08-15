@@ -1,85 +1,151 @@
 <!DOCTYPE html>
-<html class="h-100" lang="en">
+<html class="h-100" lang="fr">
 
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Medina Stage</title>
-    <!-- Favicon icon -->
-    <link rel="icon" type="image/png" sizes="5x5" href="{{ asset('dashboard/images/logo-medina-group.png') }}">
-    <!-- <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous"> -->
-
- <link href="{{ asset('dashboard/css/style.css') }}" rel="stylesheet">
-
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('dashboard/images/logo-medina-group.png') }}">
+    <link href="{{ asset('dashboard/css/style.css') }}" rel="stylesheet">
+    <style>
+        .login-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: url('{{ asset('dashboard/images/backgroundd.png') }}') no-repeat center center fixed;
+            background-size: cover;
+            padding: 20px;
+        }
+        
+        .logo-header {
+            padding: 30px 0 15px 0;
+            text-align: center;
+            flex: 0 0 auto;
+        }
+        
+        .logo-header img {
+            max-height: 120px;
+            width: auto;
+        }
+        
+        .login-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+            padding-bottom: 50px;
+        }
+        
+        .login-card {
+            width: 100%;
+            max-width: 450px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        
+        .login-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .form-control-lg {
+            height: 50px;
+            font-size: 16px;
+        }
+        
+        .btn-login {
+            height: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            background-color: #4e73df;
+            border: none;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-login:hover {
+            background-color: #2e59d9;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .text-primary {
+            color: #4e73df !important;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .text-primary:hover {
+            color: #2e59d9 !important;
+            text-decoration: underline;
+        }
+        
+        /* Correction pour le bouton si le problème persiste */
+        .btn {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+    </style>
 </head>
 
 <body class="h-100">
 
-<!--*******************
-    Preloader start
-********************-->
-<div id="preloader">
-    <div class="loader">
-        <svg class="circular" viewBox="25 25 50 50">
-            <circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="3" stroke-miterlimit="10" />
-        </svg>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader">
+            <svg class="circular" viewBox="25 25 50 50">
+                <circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="3" stroke-miterlimit="10" />
+            </svg>
+        </div>
     </div>
-</div>
-<!--*******************
-    Preloader end
-********************-->
-<div class="login-form-bg h-100" style="background: url('{{ asset('dashboard/images/backgroundd.png') }}') no-repeat center center; background-size: cover;">
-    <div class="container h-100">
-        <div class="row justify-content-center h-100">
-            <!-- Colonne pour le logo à gauche 
-            <div class="col-md-4 d-none d-md-flex align-items-center justify-content-center">
-                <div class="text-center p-4 bg-white rounded" style="opacity: 0.9;">
-                    <img src="{{ asset('dashboard/images/logo-medina.png') }}" alt="Logo médina Group" style="max-height: 80px;">
-                    
-                </div>
-            </div>-->
-             <img src="{{ asset('dashboard/images/logo-medina.png') }}" alt="Logo médina Group" style="max-height: 80px;">
-            <!-- Votre colonne existante pour le formulaire -->
-            <div class="col-xl-6">
-                <div class="form-input-content">
-                    <div class="card login-form mb-0" style="background-color: rgba(255, 255, 255, 0.9);">
-                        <div class="card-body pt-5">
-                            <a class="text-center" href=""> <h4>Connexion</h4></a>
 
-                            <form class="mt-5 mb-5 login-input" method="post">
-                                {% if error %}
-                                    <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
-                                {% endif %}
+    <div class="login-wrapper">
+        <!-- Logo positionné plus haut -->
+        <div class="logo-header">
+            <img src="{{ asset('dashboard/images/logo-medina.png') }}" alt="Logo Medina Group">
+        </div>
+        
+        <!-- Contenu du formulaire centré -->
+        <div class="login-content">
+            <div class="login-card">
+                <h4 class="login-title">Connexion</h4>
 
-                                <div class="form-group">
-                                    <input type="email" value="{{ last_username }}" name="email" id="inputEmail" class="form-control" placeholder="Email">
-                                </div>
-                                <div class="form-group">
-                                    <input type="password" name="password" id="inputPassword" autocomplete="current-password" required class="form-control" placeholder="Password">
-                                </div>
+                <form method="post">
+                    {% if error %}
+                        <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                    {% endif %}
 
-                                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
-                                <button class="btn login-form__btn submit w-100" type="submit">Connexion</button>
-                        
-                                <a href="{{ path ('app_forgot_password_request' )}}" class="text-primary">Mot de passe oublié? </a>
-                            </form>
-                        </div>
+                    <div class="form-group mb-4">
+                        <input type="email" value="{{ last_username }}" name="email" id="inputEmail" 
+                               class="form-control form-control-lg" placeholder="Email" required autofocus>
                     </div>
-                </div>
+                    <div class="form-group mb-4">
+                        <input type="password" name="password" id="inputPassword" 
+                               class="form-control form-control-lg" placeholder="Mot de passe" required>
+                    </div>
+
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                    
+                    <button class="btn btn-primary btn-block btn-login mb-3" type="submit">
+                        Connexion
+                    </button>
+            
+                    <div class="text-center">
+                        <a href="{{ path('app_forgot_password_request') }}" class="text-primary">
+                            Mot de passe oublié ?
+                        </a>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
-</div>
 
-<!--**********************************
-    Scripts
-***********************************-->
-
-<script src="{{ asset('dashboard/plugins/common/common.min.js') }}"></script>
-<script src="{{ asset('dashboard/js/custom.min.js') }}"></script>
-<script src="{{ asset('dashboard/js/settings.js') }}"></script>
-<script src="{{ asset('dashboard/js/gleek.js') }}"></script>
-<script src="{{ asset('dashboard/js/styleSwitcher.js') }}"></script>
+    <!-- Scripts -->
+    <script src="{{ asset('dashboard/plugins/common/common.min.js') }}"></script>
+    <script src="{{ asset('dashboard/js/custom.min.js') }}"></script>
 </body>
 </html>

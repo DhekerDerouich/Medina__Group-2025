@@ -11,7 +11,7 @@
                     <h1 class="card-title">Liste des Stages</h1>
 
                     <div class="d-flex justify-content-between align-items-center mb-3">
-                        <a href="{{ path('app_stages_new') }}" class="btn btn-primary">
+                        <a href="{{ path('app_stages_new') }}" class="btn btn-primary" style="background-color: #4e73df; border-color: #4e73df; color: white;">
                             <i class="fa fa-plus"></i> Créer un nouveau stage
                         </a>
 
@@ -21,7 +21,7 @@
                                 <input type="text" id="searchInput" class="form-control" placeholder="Rechercher..." 
                                        aria-label="Rechercher" aria-describedby="basic-addon2">
                                 <div class="input-group-append">
-                                    <button class="btn btn-outline-secondary" type="button" id="searchButton">
+                                    <button class="btn btn-outline-secondary" type="button" id="searchButton" style="border-color: #d1d3e2; color: #6e707e;">
                                         <i class="fa fa-search"></i>
                                     </button>
                                 </div>
@@ -54,15 +54,18 @@
                                     <td>
                                         <div class="btn-group">
                                             <a href="{{ path('app_stages_show', {'id': stage.id}) }}"
-                                                class="btn btn-info btn-sm" title="Voir les détails">
+                                                class="btn btn-info btn-sm" title="Voir les détails"
+                                                style="background-color: #36b9cc; border-color: #36b9cc; color: white;">
                                                 <i class="fa fa-eye"></i>
                                             </a>
                                             <a href="{{ path('app_stages_edit', {'id': stage.id}) }}"
-                                                class="btn btn-warning btn-sm" title="Modifier le stage">
+                                                class="btn btn-warning btn-sm" title="Modifier le stage"
+                                                style="background-color: #f6c23e; border-color: #f6c23e; color: white;">
                                                 <i class="fa fa-edit"></i>
                                             </a>
                                             <a href="{{ path('app_livrables_index', {'stage_id': stage.id}) }}"
-                                                class="btn btn-secondary btn-sm" title="Voir les livrables">
+                                                class="btn btn-secondary btn-sm" title="Voir les livrables"
+                                                style="background-color: #858796; border-color: #858796; color: white;">
                                                 <i class="fa fa-file"></i>
                                             </a>
                                             <form method="post"
@@ -71,7 +74,8 @@
                                                 style="display: inline-block">
                                                 <input type="hidden" name="_token"
                                                     value="{{ csrf_token('delete' ~ stage.id) }}">
-                                                <button class="btn btn-danger btn-sm" title="Supprimer le stage">
+                                                <button class="btn btn-danger btn-sm" title="Supprimer le stage"
+                                                        style="background-color: #e74a3b; border-color: #e74a3b; color: white;">
                                                     <i class="fa fa-trash"></i>
                                                 </button>
                                             </form>

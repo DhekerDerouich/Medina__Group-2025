@@ -29,6 +29,7 @@ class StagesType extends AbstractType
                 'label' => 'Département',
                 'required' => true,
             ])
+            
             ->add('date_debut', DateType::class, [
                 'label' => 'Date de début',
                 'widget' => 'single_text',
