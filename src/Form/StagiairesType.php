@@ -30,8 +30,8 @@ class StagiairesType extends AbstractType
             ])
             ->add('telephone', TextType::class, [
                 'label' => 'Téléphone',
-                'required' => false,
-                'attr' => ['pattern' => '\d{10}', 'placeholder' => 'Ex: 0123456789'],
+                'required' => true,
+                #'attr' => ['pattern' => '\d{10}', 'placeholder' => 'Ex: 0123456789'],
             ])
             ->add('etablissement', TextType::class, [
                 'label' => 'Établissement',

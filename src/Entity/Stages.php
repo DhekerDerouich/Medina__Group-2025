@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Entity;
-
+use App\Entity\Stagiaires;
 use App\Repository\StagesRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -49,15 +49,20 @@ class Stages
      */
     #[ORM\OneToMany(targetEntity: Livrables::class, mappedBy: 'stage')]
     private Collection $livrables;
+   
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: 'Le département est obligatoire.')]
     #[Assert\Length(min: 2, max: 255, minMessage: 'Le département doit contenir au moins {{ limit }} caractères.', maxMessage: 'Le département ne peut pas dépasser {{ limit }} caractères.')]
     private ?string $departement = null;
 
+    #[ORM\ManyToOne(inversedBy: 'stages')]
+    private ?Stagiaires $id_stages = null;
+
     public function __construct()
     {
         $this->livrables = new ArrayCollection();
+         $this->stagiaires = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -157,4 +162,17 @@ class Stages
         $this->departement = $departement;
         return $this;
     }
+
+    public function getIdStages(): ?Stagiaires
+    {
+        return $this->id_stages;
+    }
+
+    public function setIdStages(?Stagiaires $id_stages): static
+    {
+        $this->id_stages = $id_stages;
+
+        return $this;
+    }
+    
 }

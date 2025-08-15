@@ -39,9 +39,13 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_stages_index') }}">back to list</a>
-
-    <a href="{{ path('app_stages_edit', {'id': stage.id}) }}">edit</a>
-
-    {{ include('stages/_delete_form.html.twig') }}
+     <div class="d-flex gap-2 mt-3">
+        <a href="{{ path('app_stages_index') }}" class="btn btn-primary">
+            <i class="fas fa-arrow-left"></i> Back to list
+        </a>
+        <a href="{{ path('app_stages_edit', {'id': stage.id}) }}" class="btn btn-warning">
+            <i class="fas fa-edit"></i> Edit
+        </a>
+        {{ include('stages/_delete_form.html.twig') }}
+    </div>
 {% endblock %}

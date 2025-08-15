@@ -2,6 +2,7 @@
 
 {% block title %}Liste des Livrables{% endblock %}
 
+
 {% block body %}
 <h1>Liste des Livrables</h1>
 
@@ -52,7 +53,7 @@
             </td>
             <td>
                 <a href="{{ path('app_livrables_show', {'id': livrable.id}) }}" class="btn btn-sm btn-info">Voir</a>
-                <a href="{{ path('app_livrables_edit', {'id': livrable.id}) }}" class="btn btn-sm btn-primary">Modifier</a>
+                <!--<a href="{{ path('app_livrables_edit', {'id': livrable.id}) }}" class="btn btn-sm btn-primary">Modifier</a>-->
                 <form method="post" action="{{ path('app_livrables_delete', {'id': livrable.id}) }}" style="display:inline-block" onsubmit="return confirm('Confirmer la suppression ?');">
                     <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ livrable.id) }}">
                     <button class="btn btn-sm btn-danger">Supprimer</button>

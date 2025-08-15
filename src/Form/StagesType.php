@@ -3,6 +3,8 @@
 namespace App\Form;
 
 use App\Entity\Stages;
+use App\Entity\Stagiaires;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -41,7 +43,15 @@ class StagesType extends AbstractType
                 'label' => 'Encadreur',
                 'required' => true,
             ])
-        ;
+            ->add('id_stages', EntityType::class, [
+                'class' => Stagiaires::class,
+                'choice_label' => function(Stagiaires $stagiaire) {
+                    return $stagiaire->getNom() . ' ' . $stagiaire->getPrenom();
+                },
+                'label' => 'Stagiaire',
+                'required' => true,
+                'placeholder' => 'Sélectionnez un stagiaire'
+            ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

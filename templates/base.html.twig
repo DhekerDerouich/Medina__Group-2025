@@ -17,6 +17,7 @@
         href="{{ asset('dashboard/plugins/chartist-plugin-tooltips/css/chartist-plugin-tooltip.css') }}">
     <!-- Custom Stylesheet -->
     <link href="{{ asset('dashboard/css/style.css') }}" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 </head>
 
 <body>
@@ -71,23 +72,23 @@
                     </div>
                 </div>
                 <div class="header-left">
-                    <div class="input-group icons">
+                    <!--<div class="input-group icons">
                         <div class="input-group-prepend">
                             <span class="input-group-text bg-transparent border-0 pr-2 pr-sm-3" id="basic-addon1"><i
                                     class="mdi mdi-magnify"></i></span>
                         </div>
-                        <input type="search" class="form-control" placeholder="Search Dashboard"
+                        <!--<input type="search" class="form-control" placeholder="Search Dashboard"
                             aria-label="Search Dashboard">
-                        <div class="drop-down animated flipInX d-md-none">
+                        <!<div class="drop-down animated flipInX d-md-none">
                             <form action="#">
                                 <input type="text" class="form-control" placeholder="Search">
                             </form>
                         </div>
-                    </div>
+                    </div>-->
                 </div>
                 <div class="header-right">
                     <ul class="clearfix">
-                        <li class="icons dropdown"><a href="javascript:void(0)" data-toggle="dropdown">
+                        <!--<li class="icons dropdown"><a href="javascript:void(0)" data-toggle="dropdown">
                                 <i class="mdi mdi-email-outline"></i>
                                 <span class="badge badge-pill gradient-1">3</span>
                             </a>
@@ -150,8 +151,8 @@
 
                                 </div>
                             </div>
-                        </li>
-                        <li class="icons dropdown"><a href="javascript:void(0)" data-toggle="dropdown">
+                        </li>-->
+                        <!--<li class="icons dropdown"><a href="javascript:void(0)" data-toggle="dropdown">
                                 <i class="mdi mdi-bell-outline"></i>
                                 <span class="badge badge-pill gradient-2">3</span>
                             </a>
@@ -208,8 +209,8 @@
 
                                 </div>
                             </div>
-                        </li>
-                        <li class="icons dropdown d-none d-md-flex">
+                        </li>-->
+                        <!--<li class="icons dropdown d-none d-md-flex">
                             <a href="javascript:void(0)" class="log-user" data-toggle="dropdown">
                                 <span>English</span> <i class="fa fa-angle-down f-s-14" aria-hidden="true"></i>
                             </a>
@@ -221,37 +222,40 @@
                                     </ul>
                                 </div>
                             </div>
-                        </li>
+                        </li>-->
+                        {% if app.user %}
                         <li class="icons dropdown">
                             <div class="user-img c-pointer position-relative" data-toggle="dropdown">
                                 <span class="activity active"></span>
-                                <img src="{{asset('dashboard/images/user/1.png')}}" height="40" width="40" alt="">
+                                <img src="{{ asset('dashboard/images/user/1.png') }}" height="60" width="60" alt="">
                             </div>
                             <div class="drop-down dropdown-profile animated fadeIn dropdown-menu">
                                 <div class="dropdown-content-body">
                                     <ul>
                                         <li>
-                                            <a href="app-profile.html"><i class="icon-user"></i>
+                                           <a href="{{ path('app_user_show', {'id': app.user.id}) }}"><i class="icon-user"></i>
                                                 <span>Profile</span></a>
                                         </li>
-                                        <li>
+                                        <!--<li>
                                             <a href="javascript:void()">
                                                 <i class="icon-envelope-open"></i> <span>Inbox</span>
                                                 <div class="badge gradient-3 badge-pill gradient-1">3</div>
                                             </a>
-                                        </li>
-
+                                        </li>-->
                                         <hr class="my-2">
-                                        <li>
+                                        <!--<li>
                                             <a href="page-lock.html"><i class="icon-lock"></i> <span>Lock
                                                     Screen</span></a>
+                                        </li>-->
+                                        <li>
+                                            <a href="{{ path('app_logout') }}"><i class="icon-key"></i>
+                                                <span>Logout</span></a>
                                         </li>
-                                        <li><a href="{{path('app_logout')}}"><i class="icon-key"></i>
-                                                <span>Logout</span></a></li>
                                     </ul>
                                 </div>
                             </div>
                         </li>
+                        {% endif %}
                     </ul>
                 </div>
             </div>
@@ -267,10 +271,23 @@
             <div class="nk-nav-scroll">
                 <ul class="metismenu" id="menu">
                     <li class="nav-label">Dashboard</li>
-
                     <li>
-                        <a class="has-arrow" href="javascript:void()" aria-expanded="false">
-                            <i class="icon-speedometer menu-icon"></i><span class="nav-text">Stagiaires</span>
+                        <a class="has-arrow"  href="javascript:void()" aria-expanded="false">
+                            <i class="icon-speedometer menu-icon"></i>
+                            <span class="nav-text">Utilsateur</span>
+                        </a>
+                        <ul aria-expanded="false">
+                            <li><a href="{{path('app_user_index')}}">Liste</a></li>
+                            {% if is_granted('ROLE_ADMIN') %}
+                            <li><a href="{{ path('app_user_new') }}">Ajouter</a></li>
+                            {% endif %}
+
+                        </ul>
+                    </li>
+                    <li>
+                        <a class="has-arrow"  href="javascript:void()" aria-expanded="false">
+                            <i class="icon-speedometer menu-icon"></i>
+                            <span class="nav-text">Stagiaires</span>
                         </a>
                         <ul aria-expanded="false">
                             <li><a href="{{path('app_stagiaires_index')}}">Liste</a></li>
@@ -287,7 +304,7 @@
                         </a>
                         <ul aria-expanded="false">
                             <li><a href="{{path('app_stages_index')}}">Liste</a></li>
-                           {% if app.user and "ROLE_ADMIN" in app.user.roles %}
+                            {% if app.user and "ROLE_ADMIN" in app.user.roles %}
                             <li><a href="{{path('app_stages_new')}}">Ajouter</a></li>
                             {% endif %}
                         </ul>
@@ -403,7 +420,7 @@
         <div class="footer">
             <div class="copyright">
                 <p>Copyright &copy; Designed & Developed by <a href="https://themeforest.net/user/quixlab">Medina
-                        group</a> 2023</p>
+                        group</a> 2025</p>
             </div>
         </div>
         <!--**********************************
@@ -442,6 +459,10 @@
     <script src="{{ asset('dashboard/plugins/chartist-plugin-tooltips/js/chartist-plugin-tooltip.min.js') }}"></script>
 
     <script src="{{ asset('dashboard/js/dashboard/dashboard-1.js') }}"></script>
+    <script>
+        // Configuration de base pour les requêtes AJAX
+        axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+    </script>
 
 </body>
 

@@ -1,59 +1,72 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Livrable{% endblock %}
+{% block title %}Détails du Livrable - {{ livrable.titre }}{% endblock %}
 
 {% block body %}
-<h1>Livrable : {{ livrable.titre }}</h1>
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h1 class="h4 mb-0">Détails du Livrable : {{ livrable.titre }}</h1>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered table-hover">
+                <tbody>
+                    <tr>
+                        <th class="w-25 bg-light">ID</th>
+                        <td>{{ livrable.id }}</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Titre</th>
+                        <td>{{ livrable.titre }}</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Date d'ajout</th>
+                        <td>{{ livrable.dateAjout ? livrable.dateAjout|date('d/m/Y') : '' }}</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Type de fichier</th>
+                        <td>{{ livrable.typeFichier }}</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Stagiaire</th>
+                        <td>{{ livrable.stagiaire ? livrable.stagiaire.nom ~ ' ' ~ livrable.stagiaire.prenom : 'Non assigné' }}</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Stage</th>
+                        <td>{{ livrable.stage ? livrable.stage.titre : 'Non défini' }}</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Fichiers</th>
+                        <td>
+                            {% if livrable.fichiers|length > 0 %}
+                                <div class="list-group">
+                                    {% for fichier in livrable.fichiers %}
+                                        <a href="{{ vich_uploader_asset(fichier, 'fichierFile') }}" 
+                                           class="list-group-item list-group-item-action"
+                                           target="_blank" 
+                                           download>
+                                            <i class="fas fa-file-download me-2"></i>{{ fichier.fichierName }}
+                                        </a>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <span class="text-muted">Aucun fichier</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
 
-<table class="table table-bordered">
-    <tbody>
-        <tr>
-            <th>Id</th>
-            <td>{{ livrable.id }}</td>
-        </tr>
-        <tr>
-            <th>Titre</th>
-            <td>{{ livrable.titre }}</td>
-        </tr>
-        <tr>
-            <th>Date d'ajout</th>
-            <td>{{ livrable.dateAjout ? livrable.dateAjout|date('d/m/Y') : '' }}</td>
-        </tr>
-        <tr>
-            <th>Type fichier</th>
-            <td>{{ livrable.typeFichier }}</td>
-        </tr>
-        <tr>
-            <th>Stagiaire</th>
-            <td>{{ livrable.stagiaire ? livrable.stagiaire.nom ~ ' ' ~ livrable.stagiaire.prenom : 'Non assigné' }}</td>
-        </tr>
-        <tr>
-            <th>Stage</th>
-            <td>{{ livrable.stage ? livrable.stage.titre : 'Non défini' }}</td>
-        </tr>
-        <tr>
-            <th>Fichiers</th>
-            <td>
-                {% if livrable.fichiers|length > 0 %}
-                    <ul>
-                        {% for fichier in livrable.fichiers %}
-                            <li>
-                                <a href="{{ vich_uploader_asset(fichier, 'fichierFile') }}" target="_blank" download>
-                                    {{ fichier.fichierName }}
-                                </a>
-                            </li>
-                        {% endfor %}
-                    </ul>
-                {% else %}
-                    Aucun fichier
-                {% endif %}
-            </td>
-        </tr>
-    </tbody>
-</table>
-
-<a href="{{ path('app_livrables_index') }}" class="btn btn-secondary">Retour à la liste</a>
-<a href="{{ path('app_livrables_edit', {'id': livrable.id}) }}" class="btn btn-primary">Modifier</a>
-
-{{ include('livrables/_delete_form.html.twig', { livrable: livrable }) }}
+            <div class="d-flex justify-content-start gap-3 mt-4">
+                <a href="{{ path('app_livrables_index') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Retour à la liste
+                </a>
+                <a href="{{ path('app_livrables_edit', {'id': livrable.id}) }}" class="btn btn-warning">
+                    <i class="fas fa-edit me-2"></i>Modifier
+                </a>
+                {{ include('livrables/_delete_form.html.twig', { livrable: livrable }) }}
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}

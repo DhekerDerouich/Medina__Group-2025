@@ -9,14 +9,28 @@
             <div class="card">
                 <div class="card-body">
                     <h1 class="card-title">Liste des Stages</h1>
+
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <a href="{{ path('app_stages_new') }}" class="btn btn-primary">
                             <i class="fa fa-plus"></i> Créer un nouveau stage
                         </a>
+
+                        <!-- Barre de recherche -->
+                        <div class="col-md-4">
+                            <div class="input-group mb-3">
+                                <input type="text" id="searchInput" class="form-control" placeholder="Rechercher..." 
+                                       aria-label="Rechercher" aria-describedby="basic-addon2">
+                                <div class="input-group-append">
+                                    <button class="btn btn-outline-secondary" type="button" id="searchButton">
+                                        <i class="fa fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    
+
                     <div class="table-responsive">
-                        <table class="table table-striped table-bordered">
+                        <table class="table table-striped table-bordered" id="stagesTable">
                             <thead>
                                 <tr>
                                     <th>Titre</th>
@@ -30,7 +44,7 @@
                             </thead>
                             <tbody>
                                 {% for stage in stages %}
-                                <tr>
+                                <tr class="searchable">
                                     <td>{{ stage.titre }}</td>
                                     <td>{{ stage.description|u.truncate(50, '...') }}</td>
                                     <td>{{ stage.departement }}</td>
@@ -39,19 +53,25 @@
                                     <td>{{ stage.encadreur }}</td>
                                     <td>
                                         <div class="btn-group">
-                                            <a href="{{ path('app_stages_show', {'id': stage.id}) }}" 
-                                               class="btn btn-info btn-sm" title="Voir">
+                                            <a href="{{ path('app_stages_show', {'id': stage.id}) }}"
+                                                class="btn btn-info btn-sm" title="Voir les détails">
                                                 <i class="fa fa-eye"></i>
                                             </a>
-                                            <a href="{{ path('app_stages_edit', {'id': stage.id}) }}" 
-                                               class="btn btn-primary btn-sm" title="Modifier">
+                                            <a href="{{ path('app_stages_edit', {'id': stage.id}) }}"
+                                                class="btn btn-warning btn-sm" title="Modifier le stage">
                                                 <i class="fa fa-edit"></i>
                                             </a>
-                                            <form method="post" action="{{ path('app_stages_delete', {'id': stage.id}) }}" 
-                                                  onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce stage?');"
-                                                  style="display: inline-block">
-                                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ stage.id) }}">
-                                                <button class="btn btn-danger btn-sm" title="Supprimer">
+                                            <a href="{{ path('app_livrables_index', {'stage_id': stage.id}) }}"
+                                                class="btn btn-secondary btn-sm" title="Voir les livrables">
+                                                <i class="fa fa-file"></i>
+                                            </a>
+                                            <form method="post"
+                                                action="{{ path('app_stages_delete', {'id': stage.id}) }}"
+                                                onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce stage ?');"
+                                                style="display: inline-block">
+                                                <input type="hidden" name="_token"
+                                                    value="{{ csrf_token('delete' ~ stage.id) }}">
+                                                <button class="btn btn-danger btn-sm" title="Supprimer le stage">
                                                     <i class="fa fa-trash"></i>
                                                 </button>
                                             </form>
@@ -71,4 +91,30 @@
         </div>
     </div>
 </div>
+
+{% block javascripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('searchInput');
+    const searchButton = document.getElementById('searchButton');
+    const rows = document.querySelectorAll('#stagesTable tbody tr.searchable');
+
+    function performSearch() {
+        const searchTerm = searchInput.value.toLowerCase();
+        
+        rows.forEach(row => {
+            const rowText = row.textContent.toLowerCase();
+            if (rowText.includes(searchTerm)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+
+    searchInput.addEventListener('input', performSearch);
+    searchButton.addEventListener('click', performSearch);
+});
+</script>
+{% endblock %}
 {% endblock %}

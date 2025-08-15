@@ -14,16 +14,30 @@
                         <a href="{{ path('app_stagiaires_new') }}" class="btn btn-primary">
                             <i class="fa fa-plus"></i> Créer un nouveau stagiaire
                         </a>
+                        
+                        <!-- Barre de recherche -->
+                        <div class="col-md-4">
+                            <div class="input-group mb-3">
+                                <input type="text" id="searchInput" class="form-control" placeholder="Rechercher..." 
+                                       aria-label="Rechercher" aria-describedby="basic-addon2">
+                                <div class="input-group-append">
+                                    <button class="btn btn-outline-secondary" type="button" id="searchButton">
+                                        <i class="fa fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="table-responsive">
-                        <table class="table table-striped table-bordered">
+                        <table class="table table-striped table-bordered" id="stagiairesTable">
                             <thead>
                                 <tr>
                                     <th>Nom Complet</th>
                                     <th>Email</th>
                                     <th>Téléphone</th>
                                     <th>Établissement</th>
+                                    <th>Stage associé</th> <!-- Nouvelle colonne -->
                                     <th>Date Création</th>
                                     <th>Statut</th>
                                     <th>Actions</th>
@@ -31,15 +45,28 @@
                             </thead>
                             <tbody>
                                 {% for stagiaire in stagiaires %}
-                                <tr>
+                                <tr class="searchable">
                                     <td>{{ stagiaire.nom }} {{ stagiaire.prenom }}</td>
                                     <td>{{ stagiaire.email }}</td>
                                     <td>{{ stagiaire.telephone }}</td>
                                     <td>{{ stagiaire.etablissement }}</td>
+                                    <td>
+                                        {% if stagiaire.stages|length > 0 %}
+                                            <ul class="list-unstyled">
+                                                {% for stage in stagiaire.stages %}
+                                                    <li>
+                                                        {{ stage.titre }} 
+                                                    
+                                                    </li>
+                                                {% endfor %}
+                                            </ul>
+                                        {% else %}
+                                            <span class="text-muted">Aucun stage</span>
+                                        {% endif %}
+                                    </td>
                                     <td>{{ stagiaire.dateCreation ? stagiaire.dateCreation|date('d/m/Y') : '' }}</td>
                                     <td>
-                                        <span
-                                            class="badge badge-{{ stagiaire.status == 'actif' ? 'success' : 'warning' }}">
+                                        <span class="badge badge-{{ stagiaire.status == 'actif' ? 'success' : 'warning' }}">
                                             {{ stagiaire.status }}
                                         </span>
                                     </td>
@@ -50,20 +77,13 @@
                                                 <i class="fa fa-eye"></i>
                                             </a>
                                             <a href="{{ path('app_stagiaires_edit', {'id': stagiaire.id}) }}"
-                                                class="btn btn-primary btn-sm" title="Modifier">
+                                                class="btn btn-warning btn-sm" title="Modifier">
                                                 <i class="fa fa-edit"></i>
                                             </a>
-                                            <!-- Bouton pour les livrables - Correction ici -->
                                             <a href="{{ path('app_livrables_new', {'stagiaire_id': stagiaire.id}) }}"
                                                 class="btn btn-secondary btn-sm" title="Livrables">
                                                 <i class="fa fa-file"></i>
                                             </a>
-
-                                            <!-- Bouton pour ajouter un livrable - Correction ici 
-                                            <a href="{{ path('app_livrables_new', {'stagiaire_id': stagiaire.id}) }}" 
-                                               class="btn btn-success btn-sm" title="Ajouter livrable">
-                                                <i class="fa fa-plus-circle"></i>
-                                            </a>-->
                                             <form method="post"
                                                 action="{{ path('app_stagiaires_delete', {'id': stagiaire.id}) }}"
                                                 onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce stagiaire?');"
@@ -79,7 +99,7 @@
                                 </tr>
                                 {% else %}
                                 <tr>
-                                    <td colspan="7" class="text-center">Aucun stagiaire enregistré</td>
+                                    <td colspan="8" class="text-center">Aucun stagiaire enregistré</td>
                                 </tr>
                                 {% endfor %}
                             </tbody>
@@ -90,4 +110,33 @@
         </div>
     </div>
 </div>
+
+{% block javascripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('searchInput');
+    const searchButton = document.getElementById('searchButton');
+    const rows = document.querySelectorAll('#stagiairesTable tbody tr.searchable');
+
+    function performSearch() {
+        const searchTerm = searchInput.value.toLowerCase();
+        
+        rows.forEach(row => {
+            const rowText = row.textContent.toLowerCase();
+            if (rowText.includes(searchTerm)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+
+    // Recherche lors de la frappe
+    searchInput.addEventListener('input', performSearch);
+    
+    // Recherche lors du clic sur le bouton
+    searchButton.addEventListener('click', performSearch);
+});
+</script>
+{% endblock %}
 {% endblock %}

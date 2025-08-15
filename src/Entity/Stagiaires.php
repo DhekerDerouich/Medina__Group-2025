@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Entity;
-
+use App\Entity\Stages;
 use App\Repository\StagiairesRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -36,7 +36,7 @@ class Stagiaires
 
     #[ORM\Column]
     #[Assert\Positive(message: 'Le numéro de téléphone doit être un entier positif.')]
-    #[Assert\Regex(pattern: '/^\d{10}$/', message: 'Le numéro de téléphone doit contenir exactement 10 chiffres.')]
+
     private ?int $telephone = null;
 
     #[ORM\Column(length: 255)]
@@ -56,6 +56,7 @@ class Stagiaires
      * @var Collection<int, Livrables>
      */
     #[ORM\OneToMany(targetEntity: Livrables::class, mappedBy: 'stagiaire')]
+    
     private Collection $livrables;
 
     #[ORM\Column(length: 255)]
@@ -63,9 +64,18 @@ class Stagiaires
     #[Assert\Choice(choices: ['actif', 'inactif'], message: 'Le statut doit être "actif" ou "inactif".')]
     private ?string $status = null;
 
+    /**
+     * @var Collection<int, Stages>
+     */
+    #[ORM\OneToMany(targetEntity: Stages::class, mappedBy: 'id_stages')]
+    private Collection $stages;
+
+    
+
     public function __construct()
     {
         $this->livrables = new ArrayCollection();
+        $this->stages = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -187,4 +197,36 @@ class Stagiaires
         $this->status = $status;
         return $this;
     }
+
+    /**
+     * @return Collection<int, Stages>
+     */
+    public function getStages(): Collection
+    {
+        return $this->stages;
+    }
+
+    public function addStage(Stages $stage): static
+    {
+        if (!$this->stages->contains($stage)) {
+            $this->stages->add($stage);
+            $stage->setIdStages($this);
+        }
+
+        return $this;
+    }
+
+    public function removeStage(Stages $stage): static
+    {
+        if ($this->stages->removeElement($stage)) {
+            // set the owning side to null (unless already changed)
+            if ($stage->getIdStages() === $this) {
+                $stage->setIdStages(null);
+            }
+        }
+
+        return $this;
+    }
+
+   
 }

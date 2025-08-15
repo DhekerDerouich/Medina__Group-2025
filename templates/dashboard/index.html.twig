@@ -18,7 +18,7 @@
                 </div>
             </div>
         </div>
-        
+
         <!-- Carte 2: Dernier ajout -->
         <div class="col-lg-3 col-sm-6">
             <div class="card gradient-3">
@@ -32,7 +32,7 @@
                 </div>
             </div>
         </div>
-        
+
         <!-- Carte 3: Stages en cours -->
         <div class="col-lg-3 col-sm-6">
             <div class="card gradient-4">
@@ -46,18 +46,30 @@
                 </div>
             </div>
         </div>
-        
-        <!-- Carte 4: Ajouter un stagiaire -->
+
         <div class="col-lg-3 col-sm-6">
-            <div class="card gradient-2">
-                <div class="card-body text-center">
-                    <h3 class="card-title text-white">Actions</h3>
-                    <a href="{{ path('app_stagiaires_new') }}" class="btn btn-light btn-rounded">
-                        <i class="fa fa-plus"></i> Ajouter Stagiaire
-                    </a>
-                </div>
+            <!-- Carte Ajouter Stagiaire -->
+            <div class="card gradient-pink mb-3">
+
+
+                <a href="{{ path('app_stagiaires_new') }}" class="btn btn-light btn-rounded">
+                    <i class="fa fa-plus"></i> Ajouter Stagiaire
+                </a>
+
+            </div>
+
+            <!-- Carte Ajouter Stage -->
+            <div class="card gradient-orange">
+
+
+                <a href="{{ path('app_stages_new') }}" class="btn btn-light btn-rounded">
+                    <i class="fa fa-plus"></i> Ajouter Stage
+                </a>
+
             </div>
         </div>
+
+
     </div>
 
     <!--<div class="row">
@@ -121,4 +133,4 @@
         </div>
     </div>
 </div>-->
-{% endblock %}
+    {% endblock %}

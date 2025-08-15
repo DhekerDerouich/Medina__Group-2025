@@ -3,12 +3,54 @@
 {% block title %}Nouveau Livrable{% endblock %}
 
 {% block body %}
-<h1>Ajouter des livrables pour {{ stagiaire.nom }} {{ stagiaire.prenom }}</h1>
+<div class="container-fluid mt-3">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h1 class="card-title">Ajouter des livrables pour {{ stagiaire.nom }} {{ stagiaire.prenom }}</h1>
 
-{{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
-    {{ form_widget(form) }}
-    <button type="submit" class="btn btn-primary">Envoyer</button>
-{{ form_end(form) }}
-
-<a href="{{ path('app_stagiaires_index') }}" class="btn btn-secondary">Retour à la liste</a>
+                    {{ form_start(form, {'attr': {'enctype': 'multipart/form-data', 'class': 'needs-validation'}}) }}
+                        {{ form_errors(form) }}
+                        
+                        <div class="form-group mb-3">
+                            {{ form_label(form.titre, null, {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.titre, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.titre) }}
+                        </div>
+                        
+                        <div class="form-group mb-3">
+                            {{ form_label(form.typeFichier, null, {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.typeFichier, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.typeFichier) }}
+                        </div>
+                        
+                        <div class="form-group mb-3">
+                            {{ form_label(form.fichiers, null, {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.fichiers, {'attr': {'class': 'form-control'}}) }}
+                            <small class="form-text text-muted">Format acceptés : PDF, Word, Excel (max 5Mo)</small>
+                            {{ form_errors(form.fichiers) }}
+                        </div>
+                        
+                        <div class="form-group mb-3">
+                            {{ form_label(form.stage, null, {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.stage, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.stage) }}
+                        </div>
+                        
+                    
+                        <div class="d-flex gap-3 mt-4">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa fa-save me-2"></i>Enregistrer
+                            </button>
+                            <a href="{{ path('app_stagiaires_index') }}" class="btn btn-secondary">
+                                <i class="fa fa-arrow-left me-2"></i>Retour
+                            </a>
+                        </div>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}

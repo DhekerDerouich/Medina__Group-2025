@@ -14,14 +14,31 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
 
+
 #[Route('/livrables')]
 final class LivrablesController extends AbstractController
 {
-    #[Route(name: 'app_livrables_index', methods: ['GET'])]
+    /*#[Route(name: 'app_livrables_index', methods: ['GET'])]
     public function index(LivrablesRepository $livrablesRepository): Response
     {
         return $this->render('livrables/index.html.twig', [
             'livrables' => $livrablesRepository->findAll(),
+        ]);
+    }*/
+    #[Route('/', name: 'app_livrables_index')]
+    public function index(Request $request, LivrablesRepository $livrablesRepository): Response
+    {
+        $stageId = $request->query->get('stage_id');
+
+        if ($stageId) {
+            $livrables = $livrablesRepository->findBy(['stage' => $stageId]);
+        } else {
+            $livrables = $livrablesRepository->findAll();
+        }
+
+        return $this->render('livrables/index.html.twig', [
+            'livrables' => $livrables,
+            'stageId' => $stageId
         ]);
     }
 
@@ -111,7 +128,7 @@ final class LivrablesController extends AbstractController
     #[Route('/{id}', name: 'app_livrables_delete', methods: ['POST'])]
     public function delete(Request $request, Livrables $livrable, EntityManagerInterface $em): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$livrable->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete' . $livrable->getId(), $request->request->get('_token'))) {
             $em->remove($livrable);
             $em->flush();
             $this->addFlash('success', 'Livrable supprimé avec succès.');
