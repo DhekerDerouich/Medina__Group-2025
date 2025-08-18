@@ -18,33 +18,60 @@
                         {{ form_widget(form.titre, {'attr': {'class': 'form-control'}}) }}
                         {{ form_errors(form.titre) }}
                     </div>
+
                     <div class="form-group">
                         {{ form_label(form.description) }}
                         {{ form_widget(form.description, {'attr': {'class': 'form-control'}}) }}
                         {{ form_errors(form.description) }}
                     </div>
+
                     <div class="form-group">
                         {{ form_label(form.departement) }}
                         {{ form_widget(form.departement, {'attr': {'class': 'form-control'}}) }}
                         {{ form_errors(form.departement) }}
                     </div>
-                    <div class="form-group">
-                        {{ form_label(form.date_debut) }}
-                        {{ form_widget(form.date_debut, {'attr': {'class': 'form-control'}}) }}
-                        {{ form_errors(form.date_debut) }}
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {{ form_label(form.date_debut) }}
+                                {{ form_widget(form.date_debut, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(form.date_debut) }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {{ form_label(form.date_fin) }}
+                                {{ form_widget(form.date_fin, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(form.date_fin) }}
+                            </div>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        {{ form_label(form.date_fin) }}
-                        {{ form_widget(form.date_fin, {'attr': {'class': 'form-control'}}) }}
-                        {{ form_errors(form.date_fin) }}
-                    </div>
+
                     <div class="form-group">
                         {{ form_label(form.encadreur) }}
                         {{ form_widget(form.encadreur, {'attr': {'class': 'form-control'}}) }}
                         {{ form_errors(form.encadreur) }}
                     </div>
 
-                    <div class="mt-3">
+                    <div class="form-group">
+                        {{ form_label(form.stagiaire) }}
+                        <div class="input-group">
+                            {{ form_widget(form.stagiaire, {
+                                'attr': {
+                                    'class': 'form-control select-stagiaire',
+                                    'style': 'height: auto; padding: 0.375rem 0.75rem;'
+                                }
+                            }) }}
+                            <span class="input-group-text">
+                                <i class="fas fa-user-graduate"></i>
+                            </span>
+                        </div>
+                        {{ form_errors(form.stagiaire) }}
+                        <small class="form-text text-muted">Sélectionnez le stagiaire associé</small>
+                    </div>
+
+                    <div class="mt-3 d-flex justify-content-between">
                         <button type="submit" class="btn btn-primary"
                             style="background-color: #4e73df; border-color: #4e73df; color: white;">
                             <i class="fa fa-save"></i> Ajouter
@@ -62,4 +89,28 @@
         </div>
     </div>
 </div>
+
+<style>
+    /* Style personnalisé pour le select */
+    .select-stagiaire {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 0.75rem center;
+        background-size: 1em;
+    }
+    
+    /* Style pour le groupe d'input */
+    .input-group {
+        margin-bottom: 0;
+    }
+    
+    /* Style pour l'icône */
+    .input-group-text {
+        background-color: #f8f9fa;
+        border-left: none;
+    }
+</style>
 {% endblock %}

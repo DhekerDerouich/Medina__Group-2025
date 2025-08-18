@@ -58,6 +58,7 @@ final class StagiairesController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
+            $this->addFlash('success', 'Stagiaire modifié avec succès');
 
             return $this->redirectToRoute('app_stagiaires_index', [], Response::HTTP_SEE_OTHER);
         }

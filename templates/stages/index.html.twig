@@ -11,17 +11,19 @@
                     <h1 class="card-title">Liste des Stages</h1>
 
                     <div class="d-flex justify-content-between align-items-center mb-3">
-                        <a href="{{ path('app_stages_new') }}" class="btn btn-primary" style="background-color: #4e73df; border-color: #4e73df; color: white;">
+                        <a href="{{ path('app_stages_new') }}" class="btn btn-primary"
+                            style="background-color: #4e73df; border-color: #4e73df; color: white;">
                             <i class="fa fa-plus"></i> Créer un nouveau stage
                         </a>
 
                         <!-- Barre de recherche -->
                         <div class="col-md-4">
                             <div class="input-group mb-3">
-                                <input type="text" id="searchInput" class="form-control" placeholder="Rechercher..." 
-                                       aria-label="Rechercher" aria-describedby="basic-addon2">
+                                <input type="text" id="searchInput" class="form-control" placeholder="Rechercher..."
+                                    aria-label="Rechercher" aria-describedby="basic-addon2">
                                 <div class="input-group-append">
-                                    <button class="btn btn-outline-secondary" type="button" id="searchButton" style="border-color: #d1d3e2; color: #6e707e;">
+                                    <button class="btn btn-outline-secondary" type="button" id="searchButton"
+                                        style="border-color: #d1d3e2; color: #6e707e;">
                                         <i class="fa fa-search"></i>
                                     </button>
                                 </div>
@@ -39,6 +41,7 @@
                                     <th>Date Début</th>
                                     <th>Date Fin</th>
                                     <th>Encadreur</th>
+                                    <th>Stagiaire</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
@@ -51,6 +54,18 @@
                                     <td>{{ stage.dateDebut ? stage.dateDebut|date('d/m/Y') : '' }}</td>
                                     <td>{{ stage.dateFin ? stage.dateFin|date('d/m/Y') : '' }}</td>
                                     <td>{{ stage.encadreur }}</td>
+                                    <td>
+                                        {% if stage.stagiaire %}
+                                        <span class="badge bg-primary">
+                                            <a href="{{ path('app_stagiaires_show', {'id': stage.stagiaire.id}) }}"
+                                                class="text-white text-decoration-none">
+                                                {{ stage.stagiaire.nom }} {{ stage.stagiaire.prenom }}
+                                            </a>
+                                        </span>
+                                        {% else %}
+                                        <span class="badge bg-secondary">Aucun stagiaire</span>
+                                        {% endif %}
+                                    </td>
                                     <td>
                                         <div class="btn-group">
                                             <a href="{{ path('app_stages_show', {'id': stage.id}) }}"
@@ -75,7 +90,7 @@
                                                 <input type="hidden" name="_token"
                                                     value="{{ csrf_token('delete' ~ stage.id) }}">
                                                 <button class="btn btn-danger btn-sm" title="Supprimer le stage"
-                                                        style="background-color: #e74a3b; border-color: #e74a3b; color: white;">
+                                                    style="background-color: #e74a3b; border-color: #e74a3b; color: white;">
                                                     <i class="fa fa-trash"></i>
                                                 </button>
                                             </form>
@@ -98,27 +113,27 @@
 
 {% block javascripts %}
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    const searchInput = document.getElementById('searchInput');
-    const searchButton = document.getElementById('searchButton');
-    const rows = document.querySelectorAll('#stagesTable tbody tr.searchable');
+    document.addEventListener('DOMContentLoaded', function () {
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const rows = document.querySelectorAll('#stagesTable tbody tr.searchable');
 
-    function performSearch() {
-        const searchTerm = searchInput.value.toLowerCase();
-        
-        rows.forEach(row => {
-            const rowText = row.textContent.toLowerCase();
-            if (rowText.includes(searchTerm)) {
-                row.style.display = '';
-            } else {
-                row.style.display = 'none';
-            }
-        });
-    }
+        function performSearch() {
+            const searchTerm = searchInput.value.toLowerCase();
 
-    searchInput.addEventListener('input', performSearch);
-    searchButton.addEventListener('click', performSearch);
-});
+            rows.forEach(row => {
+                const rowText = row.textContent.toLowerCase();
+                if (rowText.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        searchInput.addEventListener('input', performSearch);
+        searchButton.addEventListener('click', performSearch);
+    });
 </script>
 {% endblock %}
 {% endblock %}

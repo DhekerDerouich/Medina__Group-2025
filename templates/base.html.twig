@@ -81,10 +81,86 @@
         .sidebar-logo img:hover {
             transform: scale(1.05);
         }
+
+
+        /* Conteneur des notifications - Version corrigée */
+        .notification-container {
+            position: fixed;
+            top: 80px;
+            /* Position sous le logo */
+            right: 20px;
+            z-index: 10000;
+            /* Z-index plus élevé que le logo */
+            width: 25vw;
+            max-width: 300px;
+            min-width: 220px;
+        }
+
+        .notification {
+            position: relative;
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            color: white;
+            font-size: 14px;
+            line-height: 1.4;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+            transform: translateX(120%);
+            opacity: 0;
+            animation:
+                slideIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+                fadeOut 0.7s ease 6.3s forwards;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            border-left: 4px solid transparent;
+        }
+
+        /* Animation améliorée */
+        @keyframes slideIn {
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            to {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+        }
+
+        /* Couleurs avec transparence */
+        .notification-success {
+            border-left-color: #10B981;
+            background: linear-gradient(to right,
+                    rgba(16, 185, 129, 0.9),
+                    rgba(5, 150, 105, 0.85));
+        }
+
+        .notification-error {
+            border-left: 4px solid #EF4444;
+            background: linear-gradient(90deg,
+                    rgba(239, 68, 68, 0.9) 0%,
+                    rgba(220, 38, 38, 0.85) 100%);
+        }
     </style>
+
 </head>
 
 <body>
+
+    <div class="notification-container" style="top: 100px; right: 20px;">
+        {% for type, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="notification notification-{{ type }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endfor %}
+    </div>
+
 
     <!--*******************
             Preloader start
@@ -115,7 +191,7 @@
                     <!-- <b class="logo-abbr"><img src="{{asset('dashboard/images/logo-medina.png')}}" alt=""> </b>
                         <span class="logo-compact"><img src="{{asset('dashboard/images/logo-medina.png')}}" alt=""></span>
                         <span class="brand-title">-->
-                    <img src="{{asset('dashboard/images/logo-medina (2).png')}}" alt="">
+                    <img src="{{asset('dashboard/images/logo-medina (2).png')}}" class ="logo" alt="">
                     </span>
                 </a>
             </div>
@@ -534,7 +610,36 @@
         // Configuration de base pour les requêtes AJAX
         axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
     </script>
-
+    {% for type, messages in app.flashes %}
+    {% for message in messages %}
+    <div class="alert alert-{{ type }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    {% endfor %}
+    {% endfor %}
+    <script>
+        // Fait disparaître les messages après 3 secondes
+        setTimeout(() => {
+            document.querySelectorAll('.flash-message').forEach(msg => {
+                msg.style.opacity = '0';
+                setTimeout(() => msg.remove(), 500);
+            });
+        }, 3000);
+    </script>
+     <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const logo = document.querySelector('.logo');
+            const notifications = document.querySelector('.notification-container');
+            
+            if (logo && notifications) {
+                const logoHeight = logo.offsetHeight;
+                notifications.style.top = (logo.offsetTop + logoHeight + 15) + 'px';
+            }
+        });
+    </script>
 </body>
 
 </html>

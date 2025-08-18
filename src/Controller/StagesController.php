@@ -32,6 +32,7 @@ final class StagesController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->persist($stage);
             $entityManager->flush();
+            $this->addFlash('success', 'stage créé avec succès');
 
             return $this->redirectToRoute('app_stages_index', [], Response::HTTP_SEE_OTHER);
         }
@@ -58,6 +59,7 @@ final class StagesController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
+            $this->addFlash('success', 'stage modifié avec succès');
 
             return $this->redirectToRoute('app_stages_index', [], Response::HTTP_SEE_OTHER);
         }
@@ -74,6 +76,7 @@ final class StagesController extends AbstractController
         if ($this->isCsrfTokenValid('delete'.$stage->getId(), $request->getPayload()->getString('_token'))) {
             $entityManager->remove($stage);
             $entityManager->flush();
+            $this->addFlash('success', 'stage supprimé avec succès');
         }
 
         return $this->redirectToRoute('app_stages_index', [], Response::HTTP_SEE_OTHER);

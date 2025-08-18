@@ -12,42 +12,72 @@
 
                     {{ form_start(form) }}
                     {{ form_errors(form) }}
-                    <div class="form-group">
-                        {{ form_label(form.nom) }}
-                        {{ form_widget(form.nom, {'attr': {'class': 'form-control'}}) }}
-                        {{ form_errors(form.nom) }}
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {{ form_label(form.nom) }}
+                                {{ form_widget(form.nom, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(form.nom) }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {{ form_label(form.prenom) }}
+                                {{ form_widget(form.prenom, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(form.prenom) }}
+                            </div>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        {{ form_label(form.prenom) }}
-                        {{ form_widget(form.prenom, {'attr': {'class': 'form-control'}}) }}
-                        {{ form_errors(form.prenom) }}
-                    </div>
+
                     <div class="form-group">
                         {{ form_label(form.email) }}
                         {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
                         {{ form_errors(form.email) }}
                     </div>
+
                     <div class="form-group">
                         {{ form_label(form.telephone) }}
                         {{ form_widget(form.telephone, {'attr': {'class': 'form-control'}}) }}
                         {{ form_errors(form.telephone) }}
                     </div>
+
                     <div class="form-group">
                         {{ form_label(form.etablissement) }}
                         {{ form_widget(form.etablissement, {'attr': {'class': 'form-control'}}) }}
                         {{ form_errors(form.etablissement) }}
                     </div>
+
+                    <div class="form-group">
+                        {{ form_label(form.stage) }}
+                        <div class="input-group">
+                            {{ form_widget(form.stage, {
+                                'attr': {
+                                    'class': 'form-control select-stage',
+                                    'style': 'height: auto; padding: 0.375rem 0.75rem;'
+                                }
+                            }) }}
+                            <span class="input-group-text">
+                                <i class="fas fa-chevron-down"></i>
+                            </span>
+                        </div>
+                        {{ form_errors(form.stage) }}
+                        <small class="form-text text-muted">Sélectionnez le stage associé</small>
+                    </div>
+
                     <div class="form-group">
                         {{ form_label(form.remarque) }}
-                        {{ form_widget(form.remarque, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_widget(form.remarque, {'attr': {'class': 'form-control', 'rows': 3}}) }}
                         {{ form_errors(form.remarque) }}
                     </div>
+
                     <div class="form-group">
                         {{ form_label(form.status) }}
                         {{ form_widget(form.status, {'attr': {'class': 'form-control'}}) }}
                         {{ form_errors(form.status) }}
                     </div>
-                    <div class="mt-3">
+
+                    <div class="mt-3 d-flex justify-content-between">
                         <button type="submit" class="btn btn-primary"
                             style="background-color: #4e73df; border-color: #4e73df; color: white;">
                             <i class="fa fa-save"></i> Ajouter
@@ -58,10 +88,34 @@
                             <i class="fa fa-arrow-left"></i> Retour
                         </a>
                     </div>
-                    {{ form_end(form) }}  
+                    {{ form_end(form) }}
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+<style>
+    /* Style personnalisé pour le select */
+    .select-stage {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 0.75rem center;
+        background-size: 1em;
+    }
+    
+    /* Style pour le groupe d'input */
+    .input-group {
+        margin-bottom: 0;
+    }
+    
+    /* Style pour l'icône */
+    .input-group-text {
+        background-color: #f8f9fa;
+        border-left: none;
+    }
+</style>
 {% endblock %}

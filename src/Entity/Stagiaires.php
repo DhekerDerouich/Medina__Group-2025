@@ -76,7 +76,7 @@ class Stagiaires
     {
         $this->livrables = new ArrayCollection();
         $this->stages = new ArrayCollection();
-        $this->date_Creation = new \DateTime();
+        $this->dateCreation = new \DateTime(); 
     }
 
 

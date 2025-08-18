@@ -57,7 +57,7 @@ final class LivrablesController extends AbstractController
         $livrable->setStagiaire($stagiaire);
         $livrable->setDateAjout(new \DateTimeImmutable());
 
-        $stage = $stagiaire->getStages()->first();
+        $stage = $stagiaire->getStage();
         if ($stage) {
             $livrable->setStage($stage);
         }
