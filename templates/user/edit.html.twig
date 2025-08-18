@@ -1,13 +1,88 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit User{% endblock %}
+{% block title %}Modifier Utilisateur{% endblock %}
 
 {% block body %}
-    <h1>Edit User</h1>
+<div class="container-fluid mt-3">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h1 class="card-title">Modifier l'utilisateur</h1>
 
-    {{ include('user/_form.html.twig', {'button_label': 'Update'}) }}
+                    {{ form_start(form, {'attr': {'class': 'needs-validation'}}) }}
+                        {{ form_errors(form) }}
+                        
+                        <div class="row">
+                            <!-- Colonne de gauche -->
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    {{ form_label(form.nom, null, {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.nom, {'attr': {'class': 'form-control'}}) }}
+                                    {{ form_errors(form.nom) }}
+                                </div>
+                                
+                                <div class="form-group mb-3">
+                                    {{ form_label(form.prenom, null, {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.prenom, {'attr': {'class': 'form-control'}}) }}
+                                    {{ form_errors(form.prenom) }}
+                                </div>
+                                
+                                <div class="form-group mb-3">
+                                    {{ form_label(form.email, null, {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
+                                    {{ form_errors(form.email) }}
+                                </div>
+                            </div>
+                            
+                            <!-- Colonne de droite -->
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    {{ form_label(form.roles, null, {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.roles, {'attr': {'class': 'form-control select2'}}) }}
+                                    {{ form_errors(form.roles) }}
+                                </div>
+                                
+                                <div class="form-group mb-3">
+                                    {{ form_label(form.password, null, {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.password, {'attr': {'class': 'form-control'}}) }}
+                                    {{ form_errors(form.password) }}
+                                    <small class="form-text text-muted">Laissez vide pour ne pas changer</small>
+                                </div>
+                            </div>
+                        </div>
 
-    <a href="{{ path('app_user_index') }}">back to list</a>
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="{{ path('app_user_index') }}" class="btn btn-secondary" 
+                               style="background-color: #858796; border-color: #858796; color: white;">
+                                <i class="fas fa-arrow-left me-2"></i> Retour à la liste
+                            </a>
+                            
+                            <div>
+                                <button type="submit" class="btn btn-primary me-2"
+                                        style="background-color: #4e73df; border-color: #4e73df; color: white;">
+                                    <i class="fas fa-save me-2"></i> Enregistrer
+                                </button>
+                                {{ include('user/_delete_form.html.twig') }}
+                            </div>
+                        </div>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
-    {{ include('user/_delete_form.html.twig') }}
+{% block javascripts %}
+
+<script>
+$(document).ready(function() {
+    $('.select2').select2({
+        placeholder: "Sélectionnez un rôle",
+        allowClear: true,
+        width: '100%'
+    });
+});
+</script>
+{% endblock %}
 {% endblock %}

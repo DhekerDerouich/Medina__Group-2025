@@ -38,11 +38,6 @@
                         {{ form_errors(form.etablissement) }}
                     </div>
                     <div class="form-group">
-                        {{ form_label(form.date_creation) }}
-                        {{ form_widget(form.date_creation, {'attr': {'class': 'form-control'}}) }}
-                        {{ form_errors(form.date_creation) }}
-                    </div>
-                    <div class="form-group">
                         {{ form_label(form.remarque) }}
                         {{ form_widget(form.remarque, {'attr': {'class': 'form-control'}}) }}
                         {{ form_errors(form.remarque) }}
@@ -63,6 +58,7 @@
                             <i class="fa fa-arrow-left"></i> Retour
                         </a>
                     </div>
+                    {{ form_end(form) }}  
                 </div>
             </div>
         </div>

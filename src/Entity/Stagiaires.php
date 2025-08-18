@@ -45,8 +45,8 @@ class Stagiaires
     private ?string $etablissement = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
-    #[Assert\NotBlank(message: 'La date de création est obligatoire.')]
-    private ?\DateTime $date_creation = null;
+    private ?\DateTimeInterface $dateCreation = null;
+
 
     #[ORM\Column(length: 255, nullable: true)]
     #[Assert\Length(max: 255, maxMessage: 'La remarque ne peut pas dépasser {{ limit }} caractères.')]
@@ -56,7 +56,7 @@ class Stagiaires
      * @var Collection<int, Livrables>
      */
     #[ORM\OneToMany(targetEntity: Livrables::class, mappedBy: 'stagiaire')]
-    
+
     private Collection $livrables;
 
     #[ORM\Column(length: 255)]
@@ -67,16 +67,18 @@ class Stagiaires
     /**
      * @var Collection<int, Stages>
      */
-    #[ORM\OneToMany(targetEntity: Stages::class, mappedBy: 'id_stages')]
-    private Collection $stages;
+    #[ORM\OneToOne(mappedBy: 'stagiaire', cascade: ['persist', 'remove'])]
+    private ?Stages $stage = null;
 
-    
+
 
     public function __construct()
     {
         $this->livrables = new ArrayCollection();
         $this->stages = new ArrayCollection();
+        $this->date_Creation = new \DateTime();
     }
+
 
     public function getId(): ?int
     {
@@ -138,16 +140,17 @@ class Stagiaires
         return $this;
     }
 
-    public function getDateCreation(): ?\DateTime
+    public function getDateCreation(): ?\DateTimeInterface
     {
-        return $this->date_creation;
+        return $this->dateCreation;  // Changé pour correspondre à la nouvelle propriété
     }
 
-    public function setDateCreation(\DateTime $date_creation): static
+    public function setDateCreation(\DateTimeInterface $dateCreation): static
     {
-        $this->date_creation = $date_creation;
+        $this->dateCreation = $dateCreation;  // Changé pour correspondre
         return $this;
     }
+
 
     public function getRemarque(): ?string
     {
@@ -201,32 +204,20 @@ class Stagiaires
     /**
      * @return Collection<int, Stages>
      */
-    public function getStages(): Collection
+    public function getStage(): ?Stages
     {
-        return $this->stages;
+        return $this->stage;
     }
 
-    public function addStage(Stages $stage): static
+    public function setStage(?Stages $stage): static
     {
-        if (!$this->stages->contains($stage)) {
-            $this->stages->add($stage);
-            $stage->setIdStages($this);
+        $this->stage = $stage;
+        if ($stage && $stage->getStagiaire() !== $this) {
+            $stage->setStagiaire($this);
         }
-
         return $this;
     }
 
-    public function removeStage(Stages $stage): static
-    {
-        if ($this->stages->removeElement($stage)) {
-            // set the owning side to null (unless already changed)
-            if ($stage->getIdStages() === $this) {
-                $stage->setIdStages(null);
-            }
-        }
 
-        return $this;
-    }
 
-   
 }

@@ -50,7 +50,7 @@ final class StagesController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/edit', name: 'app_stages_edit', methods: ['GET', 'POST'])]
+   #[Route('/{id}/edit', name: 'app_stages_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Stages $stage, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(StagesType::class, $stage);

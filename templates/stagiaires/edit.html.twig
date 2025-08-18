@@ -1,4 +1,3 @@
-
 {% extends 'base.html.twig' %}
 
 {% block title %}Modifier Stagiaire{% endblock %}
@@ -12,54 +11,95 @@
                     <h1 class="card-title">Modifier le stagiaire</h1>
 
                     {{ form_start(form) }}
-                        {{ form_errors(form) }}
-                        <div class="form-group">
-                            {{ form_label(form.nom) }}
-                            {{ form_widget(form.nom, {'attr': {'class': 'form-control'}}) }}
-                            {{ form_errors(form.nom) }}
-                        </div>
-                        <div class="form-group">
-                            {{ form_label(form.prenom) }}
-                            {{ form_widget(form.prenom, {'attr': {'class': 'form-control'}}) }}
-                            {{ form_errors(form.prenom) }}
-                        </div>
-                        <div class="form-group">
-                            {{ form_label(form.email) }}
-                            {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
-                            {{ form_errors(form.email) }}
-                        </div>
-                        <div class="form-group">
-                            {{ form_label(form.telephone) }}
-                            {{ form_widget(form.telephone, {'attr': {'class': 'form-control'}}) }}
-                            {{ form_errors(form.telephone) }}
-                        </div>
-                        <div class="form-group">
-                            {{ form_label(form.etablissement) }}
-                            {{ form_widget(form.etablissement, {'attr': {'class': 'form-control'}}) }}
-                            {{ form_errors(form.etablissement) }}
-                        </div>
-                        <div class="form-group">
-                            {{ form_label(form.date_creation) }}
-                            {{ form_widget(form.date_creation, {'attr': {'class': 'form-control'}}) }}
-                            {{ form_errors(form.date_creation) }}
-                        </div>
-                        <div class="form-group">
-                            {{ form_label(form.remarque) }}
-                            {{ form_widget(form.remarque, {'attr': {'class': 'form-control'}}) }}
-                            {{ form_errors(form.remarque) }}
-                        </div>
-                        <div class="form-group">
-                            {{ form_label(form.status) }}
-                            {{ form_widget(form.status, {'attr': {'class': 'form-control'}}) }}
-                            {{ form_errors(form.status) }}
-                        </div>
-                        <button type="submit" class="btn btn-primary mt-3">Enregistrer</button>
-                    {{ form_end(form) }}
+                    {{ form_errors(form) }}
 
-                    <a href="{{ path('app_stagiaires_index') }}" class="btn btn-secondary mt-3">Retour</a>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {{ form_label(form.nom) }}
+                                {{ form_widget(form.nom, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(form.nom) }}
+                            </div>
+
+                            <div class="form-group">
+                                {{ form_label(form.prenom) }}
+                                {{ form_widget(form.prenom, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(form.prenom) }}
+                            </div>
+
+                            <div class="form-group">
+                                {{ form_label(form.email) }}
+                                {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(form.email) }}
+                            </div>
+
+                            <div class="form-group">
+                                {{ form_label(form.telephone) }}
+                                {{ form_widget(form.telephone, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(form.telephone) }}
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {{ form_label(form.etablissement) }}
+                                {{ form_widget(form.etablissement, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(form.etablissement) }}
+                            </div>
+
+                            <div class="form-group">
+                                {{ form_label(form.stage) }}
+                                {{ form_widget(form.stage, {
+                                'attr': {
+                                'class': 'form-control select2',
+                                'data-placeholder': 'Sélectionnez un stage'
+                                }
+                                }) }}
+                                {{ form_errors(form.stage) }}
+                                <small class="form-text text-muted">
+                                    Sélectionnez le stage associé
+                                </small>
+                            </div>
+
+                            <div class="form-group">
+                                {{ form_label(form.status) }}
+                                {{ form_widget(form.status, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(form.status) }}
+                            </div>
+
+                            <div class="form-group">
+                                {{ form_label(form.remarque) }}
+                                {{ form_widget(form.remarque, {'attr': {'class': 'form-control', 'rows': 3}}) }}
+                                {{ form_errors(form.remarque) }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{{ path('app_stagiaires_index') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left mr-2"></i> Retour à la liste
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save mr-2"></i> Enregistrer
+                        </button>
+                    </div>
+                    {{ form_end(form) }}
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+{% block javascripts %}
+
+<script>
+    $(document).ready(function () {
+        $('.select2').select2({
+            placeholder: $(this).data('placeholder'),
+            allowClear: true,
+            width: '100%'
+        });
+    });
+</script>
+{% endblock %}
 {% endblock %}

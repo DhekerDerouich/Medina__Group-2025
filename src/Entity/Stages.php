@@ -49,20 +49,23 @@ class Stages
      */
     #[ORM\OneToMany(targetEntity: Livrables::class, mappedBy: 'stage')]
     private Collection $livrables;
-   
+
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: 'Le département est obligatoire.')]
     #[Assert\Length(min: 2, max: 255, minMessage: 'Le département doit contenir au moins {{ limit }} caractères.', maxMessage: 'Le département ne peut pas dépasser {{ limit }} caractères.')]
     private ?string $departement = null;
 
-    #[ORM\ManyToOne(inversedBy: 'stages')]
-    private ?Stagiaires $id_stages = null;
+
+    #[ORM\OneToOne(inversedBy: 'stage', cascade: ['persist', 'remove'])]
+    #[ORM\JoinColumn(nullable: true, unique: true)]
+    private ?Stagiaires $stagiaire = null;
+
 
     public function __construct()
     {
         $this->livrables = new ArrayCollection();
-         $this->stagiaires = new ArrayCollection();
+        $this->stagiaires = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -163,7 +166,7 @@ class Stages
         return $this;
     }
 
-    public function getIdStages(): ?Stagiaires
+    /*public function getIdStages(): ?Stagiaires
     {
         return $this->id_stages;
     }
@@ -173,6 +176,16 @@ class Stages
         $this->id_stages = $id_stages;
 
         return $this;
+    }*/
+    public function getStagiaire(): ?Stagiaires
+    {
+        return $this->stagiaire;
     }
-    
+
+    public function setStagiaire(?Stagiaires $stagiaire): static
+    {
+        $this->stagiaire = $stagiaire;
+        return $this;
+    }
+
 }

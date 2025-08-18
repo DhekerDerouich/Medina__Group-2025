@@ -11,17 +11,19 @@
                     <h1 class="card-title">Liste des Stagiaires</h1>
 
                     <div class="d-flex justify-content-between align-items-center mb-3">
-                        <a href="{{ path('app_stagiaires_new') }}" class="btn btn-primary" style="background-color: #4e73df; border-color: #4e73df; color: white;">
+                        <a href="{{ path('app_stagiaires_new') }}" class="btn btn-primary"
+                            style="background-color: #4e73df; border-color: #4e73df; color: white;">
                             <i class="fa fa-plus"></i> Créer un nouveau stagiaire
                         </a>
-                        
+
                         <!-- Barre de recherche -->
                         <div class="col-md-4">
                             <div class="input-group mb-3">
-                                <input type="text" id="searchInput" class="form-control" placeholder="Rechercher..." 
-                                       aria-label="Rechercher" aria-describedby="basic-addon2">
+                                <input type="text" id="searchInput" class="form-control" placeholder="Rechercher..."
+                                    aria-label="Rechercher" aria-describedby="basic-addon2">
                                 <div class="input-group-append">
-                                    <button class="btn btn-outline-secondary" type="button" id="searchButton" style="border-color: #d1d3e2; color: #6e707e;">
+                                    <button class="btn btn-outline-secondary" type="button" id="searchButton"
+                                        style="border-color: #d1d3e2; color: #6e707e;">
                                         <i class="fa fa-search"></i>
                                     </button>
                                 </div>
@@ -51,23 +53,22 @@
                                     <td>{{ stagiaire.telephone }}</td>
                                     <td>{{ stagiaire.etablissement }}</td>
                                     <td>
-                                        {% if stagiaire.stages|length > 0 %}
-                                            <ul class="list-unstyled mb-0">
-                                                {% for stage in stagiaire.stages %}
-                                                    <li>
-                                                        <a href="{{ path('app_stages_show', {'id': stage.id}) }}" style="color: #4e73df; text-decoration: none;">
-                                                            {{ stage.titre }}
-                                                        </a>
-                                                    </li>
-                                                {% endfor %}
-                                            </ul>
+                                        {% if stagiaire.stage %}
+                                        <span class="badge bg-primary">
+                                            <a href="{{ path('app_stages_show', {'id': stagiaire.stage.id}) }}"
+                                                class="text-white text-decoration-none">
+                                                {{ stagiaire.stage.titre }}
+                                            </a>
+                                        </span>
                                         {% else %}
-                                            <span class="text-muted">Aucun stage</span>
+                                        <span class="text-muted">Aucun stage</span>
                                         {% endif %}
                                     </td>
                                     <td>{{ stagiaire.dateCreation ? stagiaire.dateCreation|date('d/m/Y') : '' }}</td>
                                     <td>
-                                        <span class="badge badge-{{ stagiaire.status == 'actif' ? 'success' : 'warning' }}" style="background-color: {{ stagiaire.status == 'actif' ? '#1cc88a' : '#f6c23e' }};">
+                                        <span
+                                            class="badge badge-{{ stagiaire.status == 'actif' ? 'success' : 'warning' }}"
+                                            style="background-color: {{ stagiaire.status == 'actif' ? '#1cc88a' : '#f6c23e' }};">
                                             {{ stagiaire.status }}
                                         </span>
                                     </td>
@@ -95,7 +96,7 @@
                                                 <input type="hidden" name="_token"
                                                     value="{{ csrf_token('delete' ~ stagiaire.id) }}">
                                                 <button class="btn btn-danger btn-sm" title="Supprimer"
-                                                        style="background-color: #e74a3b; border-color: #e74a3b; color: white;">
+                                                    style="background-color: #e74a3b; border-color: #e74a3b; color: white;">
                                                     <i class="fa fa-trash"></i>
                                                 </button>
                                             </form>
@@ -118,30 +119,30 @@
 
 {% block javascripts %}
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    const searchInput = document.getElementById('searchInput');
-    const searchButton = document.getElementById('searchButton');
-    const rows = document.querySelectorAll('#stagiairesTable tbody tr.searchable');
+    document.addEventListener('DOMContentLoaded', function () {
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const rows = document.querySelectorAll('#stagiairesTable tbody tr.searchable');
 
-    function performSearch() {
-        const searchTerm = searchInput.value.toLowerCase();
-        
-        rows.forEach(row => {
-            const rowText = row.textContent.toLowerCase();
-            if (rowText.includes(searchTerm)) {
-                row.style.display = '';
-            } else {
-                row.style.display = 'none';
-            }
-        });
-    }
+        function performSearch() {
+            const searchTerm = searchInput.value.toLowerCase();
 
-    // Recherche lors de la frappe
-    searchInput.addEventListener('input', performSearch);
-    
-    // Recherche lors du clic sur le bouton
-    searchButton.addEventListener('click', performSearch);
-});
+            rows.forEach(row => {
+                const rowText = row.textContent.toLowerCase();
+                if (rowText.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        // Recherche lors de la frappe
+        searchInput.addEventListener('input', performSearch);
+
+        // Recherche lors du clic sur le bouton
+        searchButton.addEventListener('click', performSearch);
+    });
 </script>
 {% endblock %}
 {% endblock %}

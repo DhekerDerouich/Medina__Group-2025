@@ -29,7 +29,7 @@ class StagesType extends AbstractType
                 'label' => 'Département',
                 'required' => true,
             ])
-            
+
             ->add('date_debut', DateType::class, [
                 'label' => 'Date de début',
                 'widget' => 'single_text',
@@ -44,14 +44,12 @@ class StagesType extends AbstractType
                 'label' => 'Encadreur',
                 'required' => true,
             ])
-            ->add('id_stages', EntityType::class, [
+            ->add('stagiaire', EntityType::class, [
                 'class' => Stagiaires::class,
-                'choice_label' => function(Stagiaires $stagiaire) {
+                'choice_label' => function (Stagiaires $stagiaire) {
                     return $stagiaire->getNom() . ' ' . $stagiaire->getPrenom();
                 },
-                'label' => 'Stagiaire',
-                'required' => true,
-                'placeholder' => 'Sélectionnez un stagiaire'
+                'required' => false
             ]);
     }
 

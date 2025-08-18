@@ -13,6 +13,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 
 #[Route('/livrables')]
@@ -56,25 +57,32 @@ final class LivrablesController extends AbstractController
         $livrable->setStagiaire($stagiaire);
         $livrable->setDateAjout(new \DateTimeImmutable());
 
+        $stage = $stagiaire->getStages()->first();
+        if ($stage) {
+            $livrable->setStage($stage);
+        }
+
         $form = $this->createForm(LivrablesType::class, $livrable);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
             $uploadedFiles = $form->get('fichiers')->getData();
 
-            if (empty($uploadedFiles)) {
-                $this->addFlash('error', 'Veuillez sélectionner au moins un fichier.');
-                return $this->render('livrables/new.html.twig', [
-                    'form' => $form->createView(),
-                    'stagiaire' => $stagiaire,
-                ]);
-            }
-
             foreach ($uploadedFiles as $uploadedFile) {
                 $livrableFichier = new LivrableFichier();
                 $livrableFichier->setFichierFile($uploadedFile);
+
+                // Déterminer automatiquement le type de fichier
+                $fileType = $this->determineFileType($uploadedFile);
+                $livrableFichier->setTypeFichier($fileType);
+
+                // Si c'est le premier fichier, on définit aussi le type sur le livrable principal
+                if ($livrable->getTypeFichier() === null) {
+                    $livrable->setTypeFichier($fileType);
+                }
+
                 $livrable->addFichier($livrableFichier);
-                $em->persist($livrableFichier); // Persist each LivrableFichier explicitly
+                $em->persist($livrableFichier);
             }
 
             $em->persist($livrable);
@@ -88,6 +96,25 @@ final class LivrablesController extends AbstractController
             'form' => $form->createView(),
             'stagiaire' => $stagiaire,
         ]);
+    }
+
+    private function determineFileType(UploadedFile $file): string
+    {
+        $mimeType = $file->getMimeType();
+
+        $typeMapping = [
+            'application/pdf' => 'pdf',
+            'application/vnd.ms-powerpoint' => 'ppt',
+            'application/vnd.openxmlformats-officedocument.presentationml.presentation' => 'ppt',
+            'application/msword' => 'doc',
+            'application/vnd.openxmlformats-officedocument.wordprocessingml.document' => 'doc',
+            'application/vnd.ms-excel' => 'xls',
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' => 'xls',
+            'image/png' => 'png',
+            'image/jpeg' => 'jpg',
+        ];
+
+        return $typeMapping[$mimeType] ?? 'other';
     }
 
     #[Route('/{id}', name: 'app_livrables_show', methods: ['GET'])]
@@ -110,6 +137,11 @@ final class LivrablesController extends AbstractController
             foreach ($uploadedFiles as $uploadedFile) {
                 $livrableFichier = new LivrableFichier();
                 $livrableFichier->setFichierFile($uploadedFile);
+
+                // Déterminer automatiquement le type de fichier
+                $fileType = $this->determineFileType($uploadedFile);
+                $livrableFichier->setTypeFichier($fileType);
+
                 $livrable->addFichier($livrableFichier);
             }
 

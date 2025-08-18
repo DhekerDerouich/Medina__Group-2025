@@ -3,6 +3,8 @@
 namespace App\Form;
 
 use App\Entity\Stagiaires;
+use App\Entity\Stages;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
@@ -10,11 +12,16 @@ use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use App\Repository\StagesRepository;
+use Symfony\Component\Form\Extension\Core\Type\HiddenType;
+
+
 
 class StagiairesType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+       
         $builder
             ->add('nom', TextType::class, [
                 'label' => 'Nom',
@@ -37,11 +44,15 @@ class StagiairesType extends AbstractType
                 'label' => 'Établissement',
                 'required' => true,
             ])
-            ->add('date_creation', DateType::class, [
-                'label' => 'Date de création',
-                'widget' => 'single_text',
+            ->add('stage', EntityType::class, [
+                'class' => Stages::class, // Changé de Stage::class à Stages::class
+                'choice_label' => 'titre',
+                'placeholder' => 'Sélectionnez un stage',
                 'required' => true,
             ])
+
+
+
             ->add('remarque', TextType::class, [
                 'label' => 'Remarque',
                 'required' => false,

@@ -12,7 +12,7 @@ use Vich\UploaderBundle\Mapping\Annotation as Vich;
 class LivrableFichier
 {
     #[ORM\Id]
-    #[ORM\GeneratedValue]
+    #[ORM\GeneratedValue]   
     #[ORM\Column]
     private ?int $id = null;
 
@@ -25,6 +25,9 @@ class LivrableFichier
     #[ORM\ManyToOne(inversedBy: 'fichiers')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Livrables $livrable = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $typeFichier = null;
 
     public function getId(): ?int
     {
@@ -61,6 +64,18 @@ class LivrableFichier
     public function setLivrable(?Livrables $livrable): static
     {
         $this->livrable = $livrable;
+        return $this;
+    }
+
+    public function getTypeFichier(): ?string
+    {
+        return $this->typeFichier;
+    }
+
+    public function setTypeFichier(string $typeFichier): static
+    {
+        $this->typeFichier = $typeFichier;
+
         return $this;
     }
 }
