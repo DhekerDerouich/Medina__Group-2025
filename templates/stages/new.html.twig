@@ -10,8 +10,9 @@
                 <div class="card-body">
                     <h1 class="card-title">Ajouter un stage</h1>
 
-                    {{ form_start(form) }}
+                    {{ form_start(form, {'attr': {'class': 'needs-validation'}}) }}
                     {{ form_errors(form) }}
+                    {{ form_widget(form._token) }}
 
                     <div class="form-group">
                         {{ form_label(form.titre) }}
@@ -21,7 +22,7 @@
 
                     <div class="form-group">
                         {{ form_label(form.description) }}
-                        {{ form_widget(form.description, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_widget(form.description, {'attr': {'class': 'form-control', 'rows': 5}}) }}
                         {{ form_errors(form.description) }}
                     </div>
 
@@ -58,17 +59,18 @@
                         {{ form_label(form.stagiaire) }}
                         <div class="input-group">
                             {{ form_widget(form.stagiaire, {
-                                'attr': {
-                                    'class': 'form-control select-stagiaire',
-                                    'style': 'height: auto; padding: 0.375rem 0.75rem;'
-                                }
+                            'attr': {
+                            'class': 'form-control select-stagiaire',
+                            'style': 'height: auto; padding: 0.375rem 0.75rem;'
+                            }
                             }) }}
+
                             <span class="input-group-text">
-                                <i class="fas fa-user-graduate"></i>
+                                <i class="fas fa-chevron-down"></i>
                             </span>
                         </div>
                         {{ form_errors(form.stagiaire) }}
-                        <small class="form-text text-muted">Sélectionnez le stagiaire associé</small>
+                        <small class="form-text text-muted">Optionnel - Sélectionnez un stagiaire associé</small>
                     </div>
 
                     <div class="mt-3 d-flex justify-content-between">
@@ -83,7 +85,7 @@
                         </a>
                     </div>
 
-                    {{ form_end(form) }}
+                    {{ form_end(form, {'render_rest': false}) }}
                 </div>
             </div>
         </div>
@@ -91,7 +93,6 @@
 </div>
 
 <style>
-    /* Style personnalisé pour le select */
     .select-stagiaire {
         -webkit-appearance: none;
         -moz-appearance: none;
@@ -101,16 +102,29 @@
         background-position: right 0.75rem center;
         background-size: 1em;
     }
-    
-    /* Style pour le groupe d'input */
+
     .input-group {
         margin-bottom: 0;
     }
-    
-    /* Style pour l'icône */
+
     .input-group-text {
         background-color: #f8f9fa;
         border-left: none;
     }
 </style>
+
+{% block javascripts %}
+<script>
+    $(document).ready(function () {
+        $('.select-stagiaire').select2({
+            placeholder: 'Sélectionnez un stagiaire',
+            allowClear: true,
+            width: '100%'
+        });
+        $('form').on('submit', function () {
+            $('.select-stagiaire').trigger('change');
+        });
+    });
+</script>
+{% endblock %}
 {% endblock %}

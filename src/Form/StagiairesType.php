@@ -14,6 +14,9 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use App\Repository\StagesRepository;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
+use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Validator\Constraints\Positive;
+use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 
 
 
@@ -21,7 +24,7 @@ class StagiairesType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-       
+
         $builder
             ->add('nom', TextType::class, [
                 'label' => 'Nom',
@@ -40,15 +43,26 @@ class StagiairesType extends AbstractType
                 'required' => true,
                 #'attr' => ['pattern' => '\d{10}', 'placeholder' => 'Ex: 0123456789'],
             ])
+            ->add('cin', IntegerType::class, [
+                'label' => 'CIN',
+                'attr' => ['class' => 'form-control'],
+                'constraints' => [
+                    new NotBlank(['message' => 'Le CIN est obligatoire.']),
+                    new Positive(['message' => 'Le CIN doit être un entier positif.']),
+                ],
+            ])
             ->add('etablissement', TextType::class, [
                 'label' => 'Établissement',
                 'required' => true,
             ])
             ->add('stage', EntityType::class, [
-                'class' => Stages::class, // Changé de Stage::class à Stages::class
+                'class' => Stages::class,
                 'choice_label' => 'titre',
-                'placeholder' => 'Sélectionnez un stage',
-                'required' => true,
+                'placeholder' => 'Sélectionnez un stage (optionnel)',
+                'required' => false,  // ← Le plus important : passer à false
+                'attr' => [
+                    'class' => 'form-control select-stage'
+                ]
             ])
 
 
@@ -72,6 +86,9 @@ class StagiairesType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => Stagiaires::class,
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'stagiaire_item',
         ]);
     }
 }

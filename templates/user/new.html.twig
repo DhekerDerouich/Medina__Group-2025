@@ -10,8 +10,9 @@
                 <div class="card-body">
                     <h1 class="card-title">Créer un nouvel utilisateur</h1>
 
-                    {{ form_start(form) }}
+                    {{ form_start(form, {'attr': {'class': 'needs-validation'}}) }}
                     {{ form_errors(form) }}
+                    {{ form_widget(form._token) }}
 
                     <div class="form-group">
                         {{ form_label(form.email) }}
@@ -20,13 +21,13 @@
                     </div>
                     <div class="form-group">
                         {{ form_label(form.roles) }}
-                        {{ form_widget(form.roles, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_widget(form.roles, {'attr': {'class': 'form-control select-roles'}}) }}
                         {{ form_errors(form.roles) }}
                     </div>
                     <div class="form-group">
-                        {{ form_label(form.password) }}
-                        {{ form_widget(form.password, {'attr': {'class': 'form-control'}}) }}
-                        {{ form_errors(form.password) }}
+                        {{ form_label(form.plainPassword) }}
+                        {{ form_widget(form.plainPassword, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.plainPassword) }}
                     </div>
                     <div class="form-group">
                         {{ form_label(form.nom) }}
@@ -39,7 +40,7 @@
                         {{ form_errors(form.prenom) }}
                     </div>
 
-                    <div class="mt-3">
+                    <div class="mt-3 d-flex justify-content-between">
                         <button type="submit" class="btn btn-primary"
                             style="background-color: #4e73df; border-color: #4e73df; color: white;">
                             <i class="fa fa-save"></i> Enregistrer
@@ -51,10 +52,37 @@
                         </a>
                     </div>
 
-                    {{ form_end(form) }}
+                    {{ form_end(form, {'render_rest': false}) }}
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+<style>
+    .select-roles {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 0.75rem center;
+        background-size: 1em;
+    }
+</style>
+
+{% block javascripts %}
+<script>
+    $(document).ready(function () {
+        $('.select-roles').select2({
+            placeholder: 'Sélectionnez les rôles',
+            allowClear: true,
+            width: '100%'
+        });
+        $('form').on('submit', function() {
+            $('.select-roles').trigger('change');
+        });
+    });
+</script>
+{% endblock %}
 {% endblock %}

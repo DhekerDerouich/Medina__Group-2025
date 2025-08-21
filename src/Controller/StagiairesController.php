@@ -12,9 +12,9 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/stagiaires')]
-final class StagiairesController extends AbstractController
+class StagiairesController extends AbstractController
 {
-    #[Route(name: 'app_stagiaires_index', methods: ['GET'])]
+    #[Route('/', name: 'app_stagiaires_index', methods: ['GET'])]
     public function index(StagiairesRepository $stagiairesRepository): Response
     {
         return $this->render('stagiaires/index.html.twig', [
@@ -22,7 +22,7 @@ final class StagiairesController extends AbstractController
         ]);
     }
 
-    #[Route('/addstagiaire', name: 'app_stagiaires_new', methods: ['GET', 'POST'])]
+    #[Route('/new', name: 'app_stagiaires_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $stagiaire = new Stagiaires();
@@ -33,8 +33,9 @@ final class StagiairesController extends AbstractController
             $entityManager->persist($stagiaire);
             $entityManager->flush();
 
-            $this->addFlash('success', 'Stagiaire ajouté avec succès');
-            return $this->redirectToRoute('app_stagiaires_index');
+            $this->addFlash('success', 'Stagiaire créé avec succès.');
+
+            return $this->redirectToRoute('app_stagiaires_index', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('stagiaires/new.html.twig', [
@@ -42,7 +43,8 @@ final class StagiairesController extends AbstractController
             'form' => $form,
         ]);
     }
-     #[Route('/list_stagiaire/{id}', name: 'app_stagiaires_show', methods: ['GET'])]
+
+    #[Route('/{id}', name: 'app_stagiaires_show', methods: ['GET'])]
     public function show(Stagiaires $stagiaire): Response
     {
         return $this->render('stagiaires/show.html.twig', [
@@ -58,7 +60,8 @@ final class StagiairesController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
-            $this->addFlash('success', 'Stagiaire modifié avec succès');
+
+            $this->addFlash('success', 'Stagiaire modifié avec succès.');
 
             return $this->redirectToRoute('app_stagiaires_index', [], Response::HTTP_SEE_OTHER);
         }
@@ -69,16 +72,24 @@ final class StagiairesController extends AbstractController
         ]);
     }
 
-
-
-    #[Route('/delete_stagiaire/{id}', name: 'app_stagiaires_delete', methods: ['POST'])]
+    #[Route('/{id}', name: 'app_stagiaires_delete', methods: ['POST'])]
     public function delete(Request $request, Stagiaires $stagiaire, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete' . $stagiaire->getId(), $request->getPayload()->getString('_token'))) {
+            // Dissociate the associated stage before deleting the stagiaire
+            if ($stagiaire->getStage()) {
+                $stage = $stagiaire->getStage();
+                $stage->setStagiaire(null);
+                $stagiaire->setStage(null);
+                $entityManager->persist($stage);
+            }
+
             $entityManager->remove($stagiaire);
             $entityManager->flush();
 
-            $this->addFlash('success', 'Stagiaire supprimé avec succès');
+            $this->addFlash('success', 'Stagiaire supprimé avec succès.');
+        } else {
+            $this->addFlash('error', 'Jeton CSRF invalide.');
         }
 
         return $this->redirectToRoute('app_stagiaires_index', [], Response::HTTP_SEE_OTHER);

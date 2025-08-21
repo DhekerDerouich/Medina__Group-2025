@@ -42,13 +42,30 @@
                                     {{ form_widget(form.roles, {'attr': {'class': 'form-control select2'}}) }}
                                     {{ form_errors(form.roles) }}
                                 </div>
+                                {% if is_granted('ROLE_ADMIN') %}
+                                    <div class="form-group mb-3">
+                                        {{ form_label(form.currentPassword, null, {'label_attr': {'class': 'form-label'}}) }}
+                                        {{ form_widget(form.currentPassword, {'attr': {'class': 'form-control'}}) }}
+                                        {{ form_errors(form.currentPassword) }}
+                                        <small class="form-text text-muted">Mot de passe masqué pour des raisons de sécurité</small>
+                                    </div>
+                                {% endif %}
                                 
                                 <div class="form-group mb-3">
-                                    {{ form_label(form.password, null, {'label_attr': {'class': 'form-label'}}) }}
-                                    {{ form_widget(form.password, {'attr': {'class': 'form-control'}}) }}
-                                    {{ form_errors(form.password) }}
-                                    <small class="form-text text-muted">Laissez vide pour ne pas changer</small>
+                                    {{ form_label(form.plainPassword.first, 'Nouveau mot de passe', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.plainPassword.first, {'attr': {'class': 'form-control'}}) }}
+                                    {{ form_errors(form.plainPassword.first) }}
                                 </div>
+                                
+                                <div class="form-group mb-3">
+                                    {{ form_label(form.plainPassword.second, 'Confirmer le mot de passe', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(form.plainPassword.second, {'attr': {'class': 'form-control'}}) }}
+                                    {{ form_errors(form.plainPassword.second) }}
+                                    <small class="form-text text-muted">Laissez vide pour ne pas changer le mot de passe</small>
+                                </div>
+
+                                <!-- Ajouter explicitement le champ CSRF -->
+                                {{ form_widget(form._token) }}
                             </div>
                         </div>
 
@@ -66,7 +83,7 @@
                                 {{ include('user/_delete_form.html.twig') }}
                             </div>
                         </div>
-                    {{ form_end(form) }}
+                    {{ form_end(form, {'render_rest': false}) }}
                 </div>
             </div>
         </div>
@@ -74,7 +91,6 @@
 </div>
 
 {% block javascripts %}
-
 <script>
 $(document).ready(function() {
     $('.select2').select2({

@@ -17,7 +17,6 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use SymfonyCasts\Bundle\VerifyEmail\Exception\VerifyEmailExceptionInterface;
-use symfony\Component\Mailer\MailerInterface;
 
 class RegistrationController extends AbstractController
 {
@@ -33,18 +32,28 @@ class RegistrationController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            /** @var string $plainPassword */
+            /** @var string|null $plainPassword */
             $plainPassword = $form->get('plainPassword')->getData();
-            //$user->setRoles(['ROLE_ADMIN']);
+
+            // Vérifier que le mot de passe est fourni
+            if (!$plainPassword) {
+                $this->addFlash('error', 'Le mot de passe est requis.');
+                return $this->render('registration/register.html.twig', [
+                    'registrationForm' => $form,
+                ]);
+            }
+
+            // Définir le rôle par défaut
             $user->setRoles(['ROLE_ADMIN']);
 
-            // encode the plain password
+            // Hacher le mot de passe en clair
             $user->setPassword($userPasswordHasher->hashPassword($user, $plainPassword));
 
+            // Sauvegarder l'utilisateur
             $entityManager->persist($user);
             $entityManager->flush();
 
-            // generate a signed url and email it to the user
+            // Envoyer l'e-mail de confirmation
             $this->emailVerifier->sendEmailConfirmation('app_verify_email', $user,
                 (new TemplatedEmail())
                     ->from(new Address('dhekerderouiche6@gmail.com', 'Inscription stage'))
@@ -53,8 +62,7 @@ class RegistrationController extends AbstractController
                     ->htmlTemplate('registration/confirmation_email.html.twig')
             );
 
-            // do anything else you need here, like send an email
-
+            // Connecter automatiquement l'utilisateur
             return $security->login($user, UserAuthenticator::class, 'main');
         }
 
@@ -68,20 +76,17 @@ class RegistrationController extends AbstractController
     {
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
 
-        // validate email confirmation link, sets User::isVerified=true and persists
+        // Valider le lien de confirmation d'e-mail
         try {
             /** @var User $user */
             $user = $this->getUser();
             $this->emailVerifier->handleEmailConfirmation($request, $user);
         } catch (VerifyEmailExceptionInterface $exception) {
             $this->addFlash('verify_email_error', $translator->trans($exception->getReason(), [], 'VerifyEmailBundle'));
-
             return $this->redirectToRoute('app_register');
         }
 
-        // @TODO Change the redirect on success and handle or remove the flash message in your templates
-        $this->addFlash('success', 'Your email address has been verified.');
-
-        return $this->redirectToRoute('app_register');
+        $this->addFlash('success', 'Votre adresse e-mail a été vérifiée.');
+        return $this->redirectToRoute('app_user_index');
     }
 }

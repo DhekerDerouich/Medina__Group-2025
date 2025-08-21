@@ -67,8 +67,11 @@ class Stagiaires
     /**
      * @var Collection<int, Stages>
      */
-    #[ORM\OneToOne(mappedBy: 'stagiaire', cascade: ['persist', 'remove'])]
+    #[ORM\OneToOne(mappedBy: 'stagiaire', cascade: ['persist'])]
     private ?Stages $stage = null;
+
+    #[ORM\Column]
+    private ?int $cin = null;
 
 
 
@@ -215,6 +218,18 @@ class Stagiaires
         if ($stage && $stage->getStagiaire() !== $this) {
             $stage->setStagiaire($this);
         }
+        return $this;
+    }
+
+    public function getCin(): ?int
+    {
+        return $this->cin;
+    }
+
+    public function setCin(int $cin): static
+    {
+        $this->cin = $cin;
+
         return $this;
     }
 

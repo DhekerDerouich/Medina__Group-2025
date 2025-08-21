@@ -39,6 +39,7 @@
                                     <th>Email</th>
                                     <th>Téléphone</th>
                                     <th>Établissement</th>
+                                    <th>CIN</th>
                                     <th>Stage associé</th>
                                     <th>Date Création</th>
                                     <th>Statut</th>
@@ -52,6 +53,7 @@
                                     <td>{{ stagiaire.email }}</td>
                                     <td>{{ stagiaire.telephone }}</td>
                                     <td>{{ stagiaire.etablissement }}</td>
+                                    <td>{{ stagiaire.cin }}</td>
                                     <td>
                                         {% if stagiaire.stage %}
                                         <span class="badge bg-primary">
@@ -105,7 +107,7 @@
                                 </tr>
                                 {% else %}
                                 <tr>
-                                    <td colspan="8" class="text-center">Aucun stagiaire enregistré</td>
+                                    <td colspan="9" class="text-center">Aucun stagiaire enregistré</td>
                                 </tr>
                                 {% endfor %}
                             </tbody>

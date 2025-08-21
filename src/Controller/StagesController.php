@@ -32,7 +32,7 @@ final class StagesController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->persist($stage);
             $entityManager->flush();
-            $this->addFlash('success', 'stage créé avec succès');
+            $this->addFlash('success', 'Stage créé avec succès.');
 
             return $this->redirectToRoute('app_stages_index', [], Response::HTTP_SEE_OTHER);
         }
@@ -51,7 +51,7 @@ final class StagesController extends AbstractController
         ]);
     }
 
-   #[Route('/{id}/edit', name: 'app_stages_edit', methods: ['GET', 'POST'])]
+    #[Route('/{id}/edit', name: 'app_stages_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Stages $stage, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(StagesType::class, $stage);
@@ -59,7 +59,7 @@ final class StagesController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
-            $this->addFlash('success', 'stage modifié avec succès');
+            $this->addFlash('success', 'Stage modifié avec succès.');
 
             return $this->redirectToRoute('app_stages_index', [], Response::HTTP_SEE_OTHER);
         }
@@ -73,10 +73,20 @@ final class StagesController extends AbstractController
     #[Route('/{id}', name: 'app_stages_delete', methods: ['POST'])]
     public function delete(Request $request, Stages $stage, EntityManagerInterface $entityManager): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$stage->getId(), $request->getPayload()->getString('_token'))) {
+        if ($this->isCsrfTokenValid('delete' . $stage->getId(), $request->getPayload()->getString('_token'))) {
+            // Dissociate the associated stagiaire before deleting the stage
+            if ($stage->getStagiaire()) {
+                $stagiaire = $stage->getStagiaire();
+                $stagiaire->setStage(null);
+                $stage->setStagiaire(null);
+                $entityManager->persist($stagiaire);
+            }
+
             $entityManager->remove($stage);
             $entityManager->flush();
-            $this->addFlash('success', 'stage supprimé avec succès');
+            $this->addFlash('success', 'Stage supprimé avec succès.');
+        } else {
+            $this->addFlash('error', 'Jeton CSRF invalide.');
         }
 
         return $this->redirectToRoute('app_stages_index', [], Response::HTTP_SEE_OTHER);
