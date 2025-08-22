@@ -54,19 +54,33 @@ final class StagesController extends AbstractController
     #[Route('/{id}/edit', name: 'app_stages_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Stages $stage, EntityManagerInterface $entityManager): Response
     {
+        $originalStagiaire = $stage->getStagiaire(); // Store original stagiaire
         $form = $this->createForm(StagesType::class, $stage);
         $form->handleRequest($request);
 
+        $stagiaireHasStage = false;
         if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->flush();
-            $this->addFlash('success', 'Stage modifié avec succès.');
+            $newStagiaire = $form->get('stagiaire')->getData();
 
-            return $this->redirectToRoute('app_stages_index', [], Response::HTTP_SEE_OTHER);
+            // Check if the new stagiaire already has a stage
+            if ($newStagiaire && $newStagiaire !== $originalStagiaire) {
+                $existingStage = $newStagiaire->getStage();
+                if ($existingStage && $existingStage->getId() !== $stage->getId()) {
+                    $stagiaireHasStage = true;
+                }
+            }
+
+            if (!$stagiaireHasStage) {
+                $entityManager->flush();
+                $this->addFlash('success', 'Stage modifié avec succès.');
+                return $this->redirectToRoute('app_stages_index', [], Response::HTTP_SEE_OTHER);
+            }
         }
 
         return $this->render('stages/edit.html.twig', [
             'stage' => $stage,
             'form' => $form,
+            'stagiaire_has_stage' => $stagiaireHasStage,
         ]);
     }
 

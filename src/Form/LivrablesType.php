@@ -28,7 +28,7 @@ class LivrablesType extends AbstractType
                 'constraints' => [
                     new All([
                         new File([
-                            'maxSize' => '50M',
+                            'maxSize' => '100M',
                             'mimeTypes' => [
                                 'application/pdf',
                                 'application/vnd.ms-powerpoint',
@@ -37,9 +37,10 @@ class LivrablesType extends AbstractType
                                 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
                                 'image/png',
                                 'image/jpeg',
-
+                                'application/zip', 
+                                'application/x-zip-compressed', 
                             ],
-                            'mimeTypesMessage' => 'Veuillez uploader un fichier valide (PDF, PPT, DOC,PNG,JPG).',
+                            'mimeTypesMessage' => 'Veuillez uploader un fichier valide (PDF, PPT, DOC, PNG, JPG, ZIP).',
                         ]),
                     ]),
                 ],

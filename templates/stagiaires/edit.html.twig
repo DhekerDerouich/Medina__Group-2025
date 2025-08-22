@@ -60,6 +60,11 @@
                                 <small class="form-text text-muted">
                                     Sélectionnez le stage associé
                                 </small>
+                                {% if stage_has_stagiaire is defined and stage_has_stagiaire %}
+                                    <div class="alert alert-warning mt-2" role="alert">
+                                        Ce stage a déjà un stagiaire.
+                                    </div>
+                                {% endif %}
                             </div>
                             <div class="form-group">
                                 {{ form_label(form.status) }}

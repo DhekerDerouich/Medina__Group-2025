@@ -15,17 +15,9 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
-
 #[Route('/livrables')]
 final class LivrablesController extends AbstractController
 {
-    /*#[Route(name: 'app_livrables_index', methods: ['GET'])]
-    public function index(LivrablesRepository $livrablesRepository): Response
-    {
-        return $this->render('livrables/index.html.twig', [
-            'livrables' => $livrablesRepository->findAll(),
-        ]);
-    }*/
     #[Route('/', name: 'app_livrables_index')]
     public function index(Request $request, LivrablesRepository $livrablesRepository): Response
     {
@@ -112,6 +104,8 @@ final class LivrablesController extends AbstractController
             'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' => 'xls',
             'image/png' => 'png',
             'image/jpeg' => 'jpg',
+            'application/zip' => 'zip', 
+            'application/x-zip-compressed' => 'zip', 
         ];
 
         return $typeMapping[$mimeType] ?? 'other';

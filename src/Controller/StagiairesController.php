@@ -55,20 +55,42 @@ class StagiairesController extends AbstractController
     #[Route('/{id}/edit', name: 'app_stagiaires_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Stagiaires $stagiaire, EntityManagerInterface $entityManager): Response
     {
+        $originalStage = $stagiaire->getStage(); // Store original stage
         $form = $this->createForm(StagiairesType::class, $stagiaire);
         $form->handleRequest($request);
 
+        $stageHasStagiaire = false;
         if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->flush();
+            $newStage = $form->get('stage')->getData();
 
-            $this->addFlash('success', 'Stagiaire modifié avec succès.');
+            // Check if the new stage is already associated with a different stagiaire
+            if ($newStage && $newStage !== $originalStage) {
+                $existingStagiaire = $newStage->getStagiaire();
+                if ($existingStagiaire && $existingStagiaire->getId() !== $stagiaire->getId()) {
+                    $stageHasStagiaire = true;
+                    // Dissociate the existing stagiaire from the stage
+                    $newStage->setStagiaire(null);
+                    $entityManager->persist($newStage);
+                }
+            }
 
-            return $this->redirectToRoute('app_stagiaires_index', [], Response::HTTP_SEE_OTHER);
+            if (!$stageHasStagiaire) {
+                // Update the stage association
+                if ($originalStage && $newStage !== $originalStage) {
+                    $originalStage->setStagiaire(null);
+                    $entityManager->persist($originalStage);
+                }
+                $stagiaire->setStage($newStage);
+                $entityManager->flush();
+                $this->addFlash('success', 'Stagiaire modifié avec succès.');
+                return $this->redirectToRoute('app_stagiaires_index', [], Response::HTTP_SEE_OTHER);
+            }
         }
 
-        return $this->render('stagiaires/edit.html.twig', [
+        return $this->render('stagiaires/edit.html.twig', [ // Changed from 'stagiaire/edit.html.twig'
             'stagiaire' => $stagiaire,
             'form' => $form,
+            'stage_has_stagiaire' => $stageHasStagiaire,
         ]);
     }
 

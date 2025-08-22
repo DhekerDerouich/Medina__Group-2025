@@ -42,12 +42,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private bool $isVerified = false;
 
-    
-
-  
-
-    
-
     public function getId(): ?int
     {
         return $this->id;
@@ -81,7 +75,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getRoles(): array
     {
         $roles = $this->roles;
-        
         $roles[] = 'ROLE_ADMIN';
 
         return array_unique($roles);
@@ -153,10 +146,4 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
         return $this;
     }
-
-    
-
-    
-
-   
 }

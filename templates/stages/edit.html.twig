@@ -49,12 +49,16 @@
                         {{ form_errors(form.encadreur) }}
                     </div>
 
-                    {# Ajout du champ stagiaire si nécessaire #}
                     {% if form.stagiaire is defined %}
                     <div class="form-group">
                         {{ form_label(form.stagiaire) }}
                         {{ form_widget(form.stagiaire, {'attr': {'class': 'form-control'}}) }}
                         {{ form_errors(form.stagiaire) }}
+                        {% if stagiaire_has_stage is defined and stagiaire_has_stage %}
+                            <div class="alert alert-warning mt-2" role="alert">
+                                Ce stagiaire a déjà un stage.
+                            </div>
+                        {% endif %}
                     </div>
                     {% endif %}
 
