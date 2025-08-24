@@ -17,8 +17,10 @@ class StagiairesController extends AbstractController
     #[Route('/', name: 'app_stagiaires_index', methods: ['GET'])]
     public function index(StagiairesRepository $stagiairesRepository): Response
     {
+        $stagiaires = $stagiairesRepository->findBy([], ['dateCreation' => 'DESC']);
+
         return $this->render('stagiaires/index.html.twig', [
-            'stagiaires' => $stagiairesRepository->findAll(),
+            'stagiaires' => $stagiaires,
         ]);
     }
 
@@ -87,14 +89,14 @@ class StagiairesController extends AbstractController
             }
         }
 
-        return $this->render('stagiaires/edit.html.twig', [ // Changed from 'stagiaire/edit.html.twig'
+        return $this->render('stagiaires/edit.html.twig', [
             'stagiaire' => $stagiaire,
             'form' => $form,
             'stage_has_stagiaire' => $stageHasStagiaire,
         ]);
     }
 
-    #[Route('/{id}', name: 'app_stagiaires_delete', methods: ['POST'])]
+     #[Route('/{id}', name: 'app_stagiaires_delete', methods: ['POST'])]
     public function delete(Request $request, Stagiaires $stagiaire, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete' . $stagiaire->getId(), $request->getPayload()->getString('_token'))) {
@@ -104,6 +106,12 @@ class StagiairesController extends AbstractController
                 $stage->setStagiaire(null);
                 $stagiaire->setStage(null);
                 $entityManager->persist($stage);
+            }
+
+            // Dissociate all associated livrables before deleting the stagiaire
+            foreach ($stagiaire->getLivrables() as $livrable) {
+                $livrable->setStagiaire(null);
+                $entityManager->persist($livrable);
             }
 
             $entityManager->remove($stagiaire);

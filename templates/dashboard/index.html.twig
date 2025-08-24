@@ -2,6 +2,55 @@
 
 {% block title %}Tableau de bord - Stagiaires{% endblock %}
 
+{% block stylesheets %}
+    <style>
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+        }
+        .gradient-1 {
+            background: linear-gradient(135deg, #4e73df, #2c56a7);
+        }
+        .gradient-3 {
+            background: linear-gradient(135deg, #36b9cc, #1c6d7a);
+        }
+        .gradient-4 {
+            background: linear-gradient(135deg, #f6c23e, #b68b2a);
+        }
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .card-body h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0;
+        }
+        .card-body p {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #ffffff;
+            opacity: 0.9;
+        }
+        .float-right {
+            color: #ffffff;
+            opacity: 0.7;
+            font-size: 2rem;
+        }
+    </style>
+{% endblock %}
+
 {% block body %}
 <div class="container-fluid mt-3">
     <div class="row">
@@ -41,7 +90,7 @@
                     <div class="d-inline-block">
                         <h2 class="text-white">{{ totalStages }}</h2>
                         <p class="text-white mb-0">Total</p>
-                    </div>
+                    </div>  
                     <span class="float-right display-5 opacity-5"><i class="fa fa-graduation-cap"></i></span>
                 </div>
             </div>
@@ -50,26 +99,18 @@
         <div class="col-lg-3 col-sm-6">
             <!-- Carte Ajouter Stagiaire -->
             <div class="card gradient-pink mb-3">
-
-
                 <a href="{{ path('app_stagiaires_new') }}" class="btn btn-light btn-rounded">
                     <i class="fa fa-plus"></i> Ajouter Stagiaire
                 </a>
-
             </div>
 
             <!-- Carte Ajouter Stage -->
             <div class="card gradient-orange">
-
-
                 <a href="{{ path('app_stages_new') }}" class="btn btn-light btn-rounded">
                     <i class="fa fa-plus"></i> Ajouter Stage
                 </a>
-
             </div>
         </div>
-
-
     </div>
 
     <!--<div class="row">
@@ -132,5 +173,5 @@
             </div>
         </div>
     </div>
-</div>-->
-    {% endblock %}
+</div>
+{% endblock %}

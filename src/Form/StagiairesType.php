@@ -43,7 +43,7 @@ class StagiairesType extends AbstractType
                 'required' => true,
                 #'attr' => ['pattern' => '\d{10}', 'placeholder' => 'Ex: 0123456789'],
             ])
-            ->add('cin', IntegerType::class, [
+            ->add('cin', TextType::class, [
                 'label' => 'CIN',
                 'attr' => ['class' => 'form-control'],
                 'constraints' => [

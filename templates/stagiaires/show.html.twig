@@ -4,7 +4,7 @@
 
 {% block body %}
 <div class="container mt-4">
-    <div class="card">
+    <div class="card shadow-sm">
         <div class="card-header bg-primary text-white">
             <h1 class="h4 mb-0">Détails du Stagiaire</h1>
         </div>
@@ -51,7 +51,8 @@
             </table>
 
             <div class="d-flex justify-content-start gap-3 mt-4">
-                <a href="{{ path('app_stagiaires_index') }}" class="btn btn-outline-secondary">
+                <a href="{{ path('app_stagiaires_index') }}" class="btn btn-secondary"
+                   style="background-color: #858796; border-color: #858796; color: white;">
                     <i class="fas fa-arrow-left me-2"></i>Retour à la liste
                 </a>
                 <a href="{{ path('app_stagiaires_edit', {'id': stagiaire.id}) }}" class="btn btn-warning">

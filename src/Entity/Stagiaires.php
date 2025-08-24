@@ -71,7 +71,7 @@ class Stagiaires
     private ?Stages $stage = null;
 
     #[ORM\Column]
-    private ?int $cin = null;
+    private ?string $cin = null;
 
 
 
@@ -221,12 +221,12 @@ class Stagiaires
         return $this;
     }
 
-    public function getCin(): ?int
+    public function getCin(): ?string
     {
         return $this->cin;
     }
 
-    public function setCin(int $cin): static
+    public function setCin(string $cin): static
     {
         $this->cin = $cin;
 

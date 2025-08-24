@@ -36,7 +36,7 @@ final class LivrablesController extends AbstractController
     }
 
     #[Route('/new', name: 'app_livrables_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $em): Response
+    public function new(Request $request, EntityManagerInterface $em, LivrablesRepository $livrablesRepository): Response
     {
         $stagiaireId = $request->query->get('stagiaire_id');
         $stagiaire = $em->getRepository(Stagiaires::class)->find($stagiaireId);
@@ -64,11 +64,9 @@ final class LivrablesController extends AbstractController
                 $livrableFichier = new LivrableFichier();
                 $livrableFichier->setFichierFile($uploadedFile);
 
-                // Déterminer automatiquement le type de fichier
                 $fileType = $this->determineFileType($uploadedFile);
                 $livrableFichier->setTypeFichier($fileType);
 
-                // Si c'est le premier fichier, on définit aussi le type sur le livrable principal
                 if ($livrable->getTypeFichier() === null) {
                     $livrable->setTypeFichier($fileType);
                 }
@@ -81,12 +79,24 @@ final class LivrablesController extends AbstractController
             $em->flush();
 
             $this->addFlash('success', 'Livrable ajouté avec succès.');
-            return $this->redirectToRoute('app_stagiaires_index');
+
+            // Récupérer les livrables du stagiaire, triés par date_ajout décroissante
+            $stagiaireLivrables = $livrablesRepository->findBy(['stagiaire' => $stagiaire], ['date_ajout' => 'DESC']);
+
+            return $this->render('livrables/new.html.twig', [
+                'form' => $form->createView(),
+                'stagiaire' => $stagiaire,
+                'stagiaire_livrables' => $stagiaireLivrables,
+            ]);
         }
+
+        // Pour la première visualisation ou si le formulaire n'est pas soumis
+        $stagiaireLivrables = $livrablesRepository->findBy(['stagiaire' => $stagiaire], ['date_ajout' => 'DESC']);
 
         return $this->render('livrables/new.html.twig', [
             'form' => $form->createView(),
             'stagiaire' => $stagiaire,
+            'stagiaire_livrables' => $stagiaireLivrables,
         ]);
     }
 
@@ -104,8 +114,8 @@ final class LivrablesController extends AbstractController
             'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' => 'xls',
             'image/png' => 'png',
             'image/jpeg' => 'jpg',
-            'application/zip' => 'zip', 
-            'application/x-zip-compressed' => 'zip', 
+            'application/zip' => 'zip',
+            'application/x-zip-compressed' => 'zip',
         ];
 
         return $typeMapping[$mimeType] ?? 'other';
@@ -132,7 +142,6 @@ final class LivrablesController extends AbstractController
                 $livrableFichier = new LivrableFichier();
                 $livrableFichier->setFichierFile($uploadedFile);
 
-                // Déterminer automatiquement le type de fichier
                 $fileType = $this->determineFileType($uploadedFile);
                 $livrableFichier->setTypeFichier($fileType);
 
