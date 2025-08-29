@@ -57,12 +57,10 @@
                                             'style': 'height: auto; padding: 0.375rem 0.75rem;'
                                         }
                                     }) }}
-                                    <span class="input-group-text">
-                                        <i class="fas fa-chevron-down"></i>
-                                    </span>
+                                    {# Supprimé l'icône <i class="fas fa-chevron-down"></i> ici #}
                                 </div>
                                 {{ form_errors(form.stage, {'attr': {'class': 'text-danger'}}) }}
-                                <small class="form-text text-muted">Sélectionnez le stage associé</small>
+                                <small class="form-text text-muted">Sélectionnez le stage associé </small>
                             </div>
                             <div class="form-group mb-3">
                                 <a href="{{ path('app_stages_new') }}" class="btn btn-info"

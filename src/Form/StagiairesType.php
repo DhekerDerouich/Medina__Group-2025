@@ -58,7 +58,7 @@ class StagiairesType extends AbstractType
             ->add('stage', EntityType::class, [
                 'class' => Stages::class,
                 'choice_label' => 'titre',
-                'placeholder' => 'Sélectionnez un stage (optionnel)',
+                'placeholder' => 'Sélectionnez stage(optionnel)',
                 'required' => false,  // ← Le plus important : passer à false
                 'attr' => [
                     'class' => 'form-control select-stage'

@@ -16,19 +16,27 @@
                             <i class="fa fa-plus"></i> Créer un nouveau stagiaire
                         </a>
 
-                        <!-- Barre de recherche -->
-                        <div class="col-md-4">
-                            <div class="input-group mb-3">
+                        <div class="d-flex align-items-center gap-2" style="width: 100%; justify-content: flex-end;">
+                            <!-- Tri à gauche du champ rechercher -->
+                            <select id="statusFilter" class="form-select" style="width: 140px; padding: 0.375rem 1rem;">
+                                <option value="">Tous</option>
+                                <option value="actif">Actif</option>
+                                <option value="inactif">Inactif</option>
+                            </select>
+
+                            <!-- Recherche -->
+                            <div class="input-group" style="width: 220px;">
                                 <input type="text" id="searchInput" class="form-control" placeholder="Rechercher..."
                                     aria-label="Rechercher" aria-describedby="basic-addon2">
-                                <div class="input-group-append">
-                                    <button class="btn btn-outline-secondary" type="button" id="searchButton"
-                                        style="border-color: #d1d3e2; color: #6e707e;">
-                                        <i class="fa fa-search"></i>
-                                    </button>
-                                </div>
+                                <button class="btn btn-outline-secondary" type="button" id="searchButton"
+                                    style="border-color: #d1d3e2; color: #6e707e;">
+                                    <i class="fa fa-search"></i>
+                                </button>
                             </div>
                         </div>
+
+
+
                     </div>
 
                     <div class="table-responsive">
@@ -48,7 +56,7 @@
                             </thead>
                             <tbody>
                                 {% for stagiaire in stagiaires %}
-                                <tr class="searchable">
+                                <tr class="searchable align-middle" data-status="{{ stagiaire.status|lower }}">
                                     <td>{{ stagiaire.nom }} {{ stagiaire.prenom }}</td>
                                     <td>{{ stagiaire.email }}</td>
                                     <td>{{ stagiaire.telephone }}</td>
@@ -69,8 +77,8 @@
                                     <td>{{ stagiaire.dateCreation ? stagiaire.dateCreation|date('d/m/Y') : '' }}</td>
                                     <td>
                                         <span
-                                            class="badge badge-{{ stagiaire.status == 'actif' ? 'success' : 'warning' }}"
-                                            style="background-color: {{ stagiaire.status == 'actif' ? '#1cc88a' : '#f6c23e' }};">
+                                            class="badge {{ stagiaire.status == 'actif' ? 'bg-success' : 'bg-warning' }}"
+                                            style="background-color: {{ stagiaire.status == 'actif' ? '#1cc88a' : '#f6c23e' }}; color: white; padding: 0.25rem 0.5rem;">
                                             {{ stagiaire.status }}
                                         </span>
                                     </td>
@@ -124,14 +132,23 @@
     document.addEventListener('DOMContentLoaded', function () {
         const searchInput = document.getElementById('searchInput');
         const searchButton = document.getElementById('searchButton');
+        const statusFilter = document.getElementById('statusFilter');
         const rows = document.querySelectorAll('#stagiairesTable tbody tr.searchable');
 
         function performSearch() {
-            const searchTerm = searchInput.value.toLowerCase();
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            const statusFilterValue = statusFilter.value.toLowerCase();
 
             rows.forEach(row => {
-                const rowText = row.textContent.toLowerCase();
-                if (rowText.includes(searchTerm)) {
+                const rowText = row.textContent.toLowerCase().trim();
+                const statusCell = row.dataset.status;
+
+                console.log(`Row text: ${rowText}, Status: ${statusCell}, Search: ${searchTerm}, Filter: ${statusFilterValue}`); // Débogage
+
+                const searchMatch = !searchTerm || rowText.includes(searchTerm);
+                const statusMatch = !statusFilterValue || statusCell === statusFilterValue;
+
+                if (searchMatch && statusMatch) {
                     row.style.display = '';
                 } else {
                     row.style.display = 'none';
@@ -139,11 +156,13 @@
             });
         }
 
-        // Recherche lors de la frappe
+        // Événements
         searchInput.addEventListener('input', performSearch);
-
-        // Recherche lors du clic sur le bouton
         searchButton.addEventListener('click', performSearch);
+        statusFilter.addEventListener('change', performSearch);
+
+        // Appliquer le filtre initial
+        performSearch();
     });
 </script>
 {% endblock %}
