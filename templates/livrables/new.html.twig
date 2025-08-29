@@ -15,24 +15,24 @@
 
                     <div class="form-group mb-3">
                         {{ form_label(form.titre, null, {'label_attr': {'class': 'form-label fw-bold'}}) }}
-                        {{ form_widget(form.titre, {'attr': {'class': 'form-control', 'placeholder': 'Entrez le titre'}}) }}
+                        {{ form_widget(form.titre, {'attr': {'class': 'form-control', 'placeholder': 'Entrer le titre'}}) }}
                         {{ form_errors(form.titre, {'attr': {'class': 'text-danger'}}) }}
                     </div>
 
                     <div class="form-group mb-3">
                         {{ form_label(form.fichiers, null, {'label_attr': {'class': 'form-label fw-bold'}}) }}
                         {{ form_widget(form.fichiers, {'attr': {'class': 'form-control'}}) }}
-                        <small class="form-text text-muted">Formats acceptés : PDF, Word, Excel (max 5Mo)</small>
+                        <small class="form-text text-muted">Formats acceptés : PDF, Word, Excel,xls,xlsx,ppt,doc,docx, (max 100Mo)</small>
                         {{ form_errors(form.fichiers, {'attr': {'class': 'text-danger'}}) }}
                     </div>
 
                     <div class="col-12 mt-4 d-flex justify-content-between">
                         <a href="{{ path('app_stagiaires_index') }}" class="btn btn-secondary"
-                           style="background-color: #858796; border-color: #858796; color: white;">
+                            style="background-color: #858796; border-color: #858796; color: white;">
                             <i class="fa fa-arrow-left me-2"></i> Retour à la liste
                         </a>
                         <button type="submit" class="btn btn-primary"
-                                style="background-color: #4e73df; border-color: #4e73df; color: white;">
+                            style="background-color: #4e73df; border-color: #4e73df; color: white;">
                             <i class="fa fa-save me-2"></i> Enregistrer
                         </button>
                     </div>
@@ -44,67 +44,75 @@
                     </div>
 
                     {% if stagiaire_livrables is not empty %}
-                        <div class="mt-4">
-                            <h3 class="card-title">Livrables de {{ stagiaire.nom }} {{ stagiaire.prenom }}</h3>
-                            <div class="table-responsive">
-                                <table class="table table-striped table-bordered">
-                                    <thead>
-                                        <tr>
-                                            <th>Titre</th>
-                                            <th>Date d'ajout</th>
-                                            <th>Fichiers</th>
-                                            <th>Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {% for livrable in stagiaire_livrables %}
-                                            <tr>
-                                                <td>{{ livrable.titre }}</td>
-                                                <td>{{ livrable.dateAjout ? livrable.dateAjout|date('d/m/Y') : '' }}</td>
-                                                <td>
-                                                    {% if livrable.fichiers|length > 0 %}
-                                                        <ul class="list-unstyled mb-0">
-                                                            {% for fichier in livrable.fichiers %}
-                                                                <li>
-                                                                    <a href="{{ vich_uploader_asset(fichier, 'fichierFile') }}" target="_blank">
-                                                                        <i class="fa fa-file-download"></i> {{ fichier.fichierName }}
-                                                                    </a>
-                                                                </li>
-                                                            {% endfor %}
-                                                        </ul>
-                                                    {% else %}
-                                                        <em class="text-muted">Aucun fichier</em>
-                                                    {% endif %}
-                                                </td>
-                                                <td>
-                                                    <div class="btn-group">
-                                                        <a href="{{ path('app_livrables_show', {'id': livrable.id}) }}"
-                                                           class="btn btn-info btn-sm"
-                                                           style="background-color: #36b9cc; border-color: #36b9cc; color: white;"
-                                                           title="Voir">
-                                                            <i class="fa fa-eye"></i>
-                                                        </a>
-                                                        <form method="post" 
-                                                              action="{{ path('app_livrables_delete', {'id': livrable.id}) }}" 
-                                                              style="display: inline-block"
-                                                              onsubmit="return confirm('Confirmer la suppression ?');">
-                                                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ livrable.id) }}">
-                                                            <button class="btn btn-danger btn-sm" title="Supprimer">
-                                                                <i class="fa fa-trash"></i>
-                                                            </button>
-                                                        </form>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        {% else %}
-                                            <tr>
-                                                <td colspan="4" class="text-center">Aucun livrable trouvé</td>
-                                            </tr>
-                                        {% endfor %}
-                                    </tbody>
-                                </table>
-                            </div>
+                    <div class="mt-4">
+                        <h3 class="card-title">Livrables de {{ stagiaire.nom }} {{ stagiaire.prenom }}</h3>
+                        <div class="table-responsive">
+                            <table class="table table-striped table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Titre</th>
+                                        <th>Date d'ajout</th>
+                                        <th>Fichiers</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for livrable in stagiaire_livrables %}
+                                    <tr>
+                                        <td>{{ livrable.titre }}</td>
+                                        <td>{{ livrable.dateAjout ? livrable.dateAjout|date('d/m/Y') : '' }}</td>
+                                        <td>
+                                            {% if livrable.fichiers|length > 0 %}
+                                            <ul class="list-unstyled mb-0">
+                                                {% for fichier in livrable.fichiers %}
+                                                <li>
+                                                    <a href="{{ vich_uploader_asset(fichier, 'fichierFile') }}" target="_blank">
+                                                        <i class="fa fa-file-download"></i> {{ fichier.fichierName }}
+                                                    </a>
+                                                    <a href="{{ vich_uploader_asset(fichier, 'fichierFile') }}" target="_blank" class="btn btn-info btn-sm ms-2">
+                                                        <i class="fa fa-eye"></i> Voir
+                                                    </a>
+                                                    <a href="{{ vich_uploader_asset(fichier, 'fichierFile') }}" download class="btn btn-success btn-sm ms-2">
+                                                        <i class="fa fa-download"></i> Télécharger
+                                                    </a>
+                                                </li>
+                                                {% endfor %}
+                                            </ul>
+                                            {% else %}
+                                            <em class="text-muted">Aucun fichier</em>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <div class="btn-group">
+                                                <a href="{{ path('app_livrables_show', {'id': livrable.id}) }}"
+                                                    class="btn btn-info btn-sm"
+                                                    style="background-color: #36b9cc; border-color: #36b9cc; color: white;"
+                                                    title="Voir">
+                                                    <i class="fa fa-eye"></i>
+                                                </a>
+                                                <form method="post"
+                                                    action="{{ path('app_livrables_delete', {'id': livrable.id}) }}"
+                                                    style="display: inline-block"
+                                                    onsubmit="return confirm('Confirmer la suppression ?');">
+                                                    <input type="hidden" name="_token"
+                                                        value="{{ csrf_token('delete' ~ livrable.id) }}">
+                                                    <input type="hidden" name="referer" value="app_livrables_new">
+                                                    <button class="btn btn-danger btn-sm" title="Supprimer">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% else %}
+                                    <tr>
+                                        <td colspan="4" class="text-center">Aucun livrable trouvé</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
                         </div>
+                    </div>
                     {% endif %}
                 </div>
             </div>

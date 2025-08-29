@@ -169,6 +169,21 @@ final class LivrablesController extends AbstractController
             $this->addFlash('success', 'Livrable supprimé avec succès.');
         }
 
+        
+        $referer = $request->request->get('referer');
+
+        
+        if ($referer === 'app_livrables_new') {
+           
+            $stagiaireId = $request->query->get('stagiaire_id') ?? $livrable->getStagiaire()?->getId();
+            return $this->redirectToRoute('app_livrables_new', ['stagiaire_id' => $stagiaireId], Response::HTTP_SEE_OTHER);
+        } elseif ($referer === 'app_livrables_index') {
+            
+            $stageId = $request->query->get('stage_id');
+            return $this->redirectToRoute('app_livrables_index', ['stage_id' => $stageId], Response::HTTP_SEE_OTHER);
+        }
+
+        
         return $this->redirectToRoute('app_livrables_index', [], Response::HTTP_SEE_OTHER);
     }
 }

@@ -18,8 +18,8 @@
                         <!-- Barre de recherche -->
                         <div class="col-md-4">
                             <div class="input-group mb-3">
-                                <input type="text" id="searchInput" class="form-control" placeholder="Rechercher..." 
-                                       aria-label="Rechercher" aria-describedby="basic-addon2">
+                                <input type="text" id="searchInput" class="form-control" placeholder="Rechercher..."
+                                    aria-label="Rechercher" aria-describedby="basic-addon2">
                                 <div class="input-group-append">
                                     <button class="btn btn-outline-secondary" type="button" id="searchButton">
                                         <i class="fa fa-search"></i>
@@ -50,48 +50,51 @@
                                     <td>{{ livrable.typeFichier }}</td>
                                     <td>
                                         {% if livrable.fichiers|length > 0 %}
-                                            <ul class="list-unstyled mb-0">
-                                                {% for fichier in livrable.fichiers %}
-                                                    <li>
-                                                        <a href="{{ vich_uploader_asset(fichier, 'fichierFile') }}" target="_blank">
-                                                            <i class="fa fa-file-download"></i> {{ fichier.fichierName }}
-                                                        </a>
-                                                    </li>
-                                                {% endfor %}
-                                            </ul>
+                                        <ul class="list-unstyled mb-0">
+                                            {% for fichier in livrable.fichiers %}
+                                            <li>
+                                                <a href="{{ vich_uploader_asset(fichier, 'fichierFile') }}"
+                                                    target="_blank">
+                                                    <i class="fa fa-file-download"></i> {{ fichier.fichierName }}
+                                                </a>
+                                            </li>
+                                            {% endfor %}
+                                        </ul>
                                         {% else %}
-                                            <em class="text-muted">Aucun fichier</em>
+                                        <em class="text-muted">Aucun fichier</em>
                                         {% endif %}
                                     </td>
                                     <td>
                                         {% if livrable.stagiaire %}
-                                            <a href="{{ path('app_stagiaires_show', {'id': livrable.stagiaire.id}) }}">
-                                                {{ livrable.stagiaire.nom }} {{ livrable.stagiaire.prenom }}
-                                            </a>
+                                        <a href="{{ path('app_stagiaires_show', {'id': livrable.stagiaire.id}) }}">
+                                            {{ livrable.stagiaire.nom }} {{ livrable.stagiaire.prenom }}
+                                        </a>
                                         {% else %}
-                                            <span class="text-muted">Non assigné</span>
+                                        <span class="text-muted">Non assigné</span>
                                         {% endif %}
                                     </td>
                                     <td>
                                         {% if livrable.stage %}
-                                            <a href="{{ path('app_stages_show', {'id': livrable.stage.id}) }}">
-                                                {{ livrable.stage.titre }}
-                                            </a>
+                                        <a href="{{ path('app_stages_show', {'id': livrable.stage.id}) }}">
+                                            {{ livrable.stage.titre }}
+                                        </a>
                                         {% else %}
-                                            <span class="text-muted">Non défini</span>
+                                        <span class="text-muted">Non défini</span>
                                         {% endif %}
                                     </td>
                                     <td>
                                         <div class="btn-group">
                                             <a href="{{ path('app_livrables_show', {'id': livrable.id}) }}"
-                                               class="btn btn-info btn-sm" title="Voir">
+                                                class="btn btn-info btn-sm" title="Détails">
                                                 <i class="fa fa-eye"></i>
                                             </a>
-                                            <form method="post" 
-                                                  action="{{ path('app_livrables_delete', {'id': livrable.id}) }}" 
-                                                  style="display: inline-block"
-                                                  onsubmit="return confirm('Confirmer la suppression ?');">
-                                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ livrable.id) }}">
+                                            <form method="post"
+                                                action="{{ path('app_livrables_delete', {'id': livrable.id}) }}"
+                                                style="display: inline-block"
+                                                onsubmit="return confirm('Confirmer la suppression ?');">
+                                                <input type="hidden" name="_token"
+                                                    value="{{ csrf_token('delete' ~ livrable.id) }}">
+                                                <input type="hidden" name="referer" value="app_livrables_index">
                                                 <button class="btn btn-danger btn-sm" title="Supprimer">
                                                     <i class="fa fa-trash"></i>
                                                 </button>
@@ -115,27 +118,27 @@
 
 {% block javascripts %}
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    const searchInput = document.getElementById('searchInput');
-    const searchButton = document.getElementById('searchButton');
-    const rows = document.querySelectorAll('#livrablesTable tbody tr.searchable');
+    document.addEventListener('DOMContentLoaded', function () {
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const rows = document.querySelectorAll('#livrablesTable tbody tr.searchable');
 
-    function performSearch() {
-        const searchTerm = searchInput.value.toLowerCase();
-        
-        rows.forEach(row => {
-            const rowText = row.textContent.toLowerCase();
-            if (rowText.includes(searchTerm)) {
-                row.style.display = '';
-            } else {
-                row.style.display = 'none';
-            }
-        });
-    }
+        function performSearch() {
+            const searchTerm = searchInput.value.toLowerCase();
 
-    searchInput.addEventListener('input', performSearch);
-    searchButton.addEventListener('click', performSearch);
-});
+            rows.forEach(row => {
+                const rowText = row.textContent.toLowerCase();
+                if (rowText.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        searchInput.addEventListener('input', performSearch);
+        searchButton.addEventListener('click', performSearch);
+    });
 </script>
 {% endblock %}
 {% endblock %}

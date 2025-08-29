@@ -16,15 +16,12 @@ use App\Repository\StagesRepository;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Positive;
-use Symfony\Component\Form\Extension\Core\Type\IntegerType;
-
-
+use Symfony\Component\Validator\Constraints\Length;
 
 class StagiairesType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-
         $builder
             ->add('nom', TextType::class, [
                 'label' => 'Nom',
@@ -41,14 +38,18 @@ class StagiairesType extends AbstractType
             ->add('telephone', TextType::class, [
                 'label' => 'Téléphone',
                 'required' => true,
-                #'attr' => ['pattern' => '\d{10}', 'placeholder' => 'Ex: 0123456789'],
+                'attr' => ['class' => 'form-control', 'pattern' => '[0-9]{8}', 'placeholder' => 'Ex: 01234567'],
+                'constraints' => [
+                    new NotBlank(['message' => 'Le numéro de téléphone est obligatoire.']),
+                    new Length(['min' => 8, 'max' => 8, 'exactMessage' => 'Le téléphone doit contenir exactement {{ limit }} chiffres.']),
+                ],
             ])
             ->add('cin', TextType::class, [
                 'label' => 'CIN',
                 'attr' => ['class' => 'form-control'],
                 'constraints' => [
                     new NotBlank(['message' => 'Le CIN est obligatoire.']),
-                    new Positive(['message' => 'Le CIN doit être un entier positif.']),
+                    new Length(['min' => 8, 'max' => 8, 'exactMessage' => 'Le CIN doit contenir exactement {{ limit }} caractères.']),
                 ],
             ])
             ->add('etablissement', TextType::class, [
@@ -59,14 +60,11 @@ class StagiairesType extends AbstractType
                 'class' => Stages::class,
                 'choice_label' => 'titre',
                 'placeholder' => 'Sélectionnez stage(optionnel)',
-                'required' => false,  // ← Le plus important : passer à false
+                'required' => false,
                 'attr' => [
                     'class' => 'form-control select-stage'
                 ]
             ])
-
-
-
             ->add('remarque', TextType::class, [
                 'label' => 'Remarque',
                 'required' => false,
@@ -78,8 +76,7 @@ class StagiairesType extends AbstractType
                     'Inactif' => 'inactif',
                 ],
                 'required' => true,
-            ])
-        ;
+            ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

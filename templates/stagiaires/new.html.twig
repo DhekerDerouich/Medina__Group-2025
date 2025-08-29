@@ -28,34 +28,35 @@
                             </div>
                             <div class="form-group mb-3">
                                 {{ form_label(form.email, null, {'label_attr': {'class': 'form-label fw-bold'}}) }}
-                                {{ form_widget(form.email, {'attr': {'class': 'form-control', 'placeholder': 'Entrez l\'email'}}) }}
+                                {{ form_widget(form.email, {'attr': {'class': 'form-control', 'placeholder': 'Entrer l\'email'}}) }}
                                 {{ form_errors(form.email, {'attr': {'class': 'text-danger'}}) }}
                             </div>
                             <div class="form-group mb-3">
                                 {{ form_label(form.telephone, null, {'label_attr': {'class': 'form-label fw-bold'}}) }}
-                                {{ form_widget(form.telephone, {'attr': {'class': 'form-control', 'placeholder': 'Entrez le téléphone'}}) }}
+                                {{ form_widget(form.telephone, {'attr': {'class': 'form-control', 'placeholder': 'Entrez le téléphone (8 chiffres)'}}) }}
                                 {{ form_errors(form.telephone, {'attr': {'class': 'text-danger'}}) }}
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group mb-3">
-                                {{ form_label(form.etablissement, null, {'label_attr': {'class': 'form-label fw-bold'}}) }}
-                                {{ form_widget(form.etablissement, {'attr': {'class': 'form-control', 'placeholder': 'Entrez l\'établissement'}}) }}
+                                {{ form_label(form.etablissement, null, {'label_attr': {'class': 'form-label fw-bold'}})
+                                }}
+                                {{ form_widget(form.etablissement, {'attr': {'class': 'form-control', 'placeholder':'Entrez l\'établissement'}}) }}
                                 {{ form_errors(form.etablissement, {'attr': {'class': 'text-danger'}}) }}
                             </div>
                             <div class="form-group mb-3">
                                 {{ form_label(form.cin, null, {'label_attr': {'class': 'form-label fw-bold'}}) }}
-                                {{ form_widget(form.cin, {'attr': {'class': 'form-control', 'placeholder': 'Entrez le CIN'}}) }}
+                                {{ form_widget(form.cin, {'attr': {'class': 'form-control', 'placeholder': 'Entrez le CIN (8 caractères)'}}) }}
                                 {{ form_errors(form.cin, {'attr': {'class': 'text-danger'}}) }}
                             </div>
                             <div class="form-group mb-3">
                                 {{ form_label(form.stage, null, {'label_attr': {'class': 'form-label fw-bold'}}) }}
                                 <div class="input-group">
                                     {{ form_widget(form.stage, {
-                                        'attr': {
-                                            'class': 'form-control select-stage',
-                                            'style': 'height: auto; padding: 0.375rem 0.75rem;'
-                                        }
+                                    'attr': {
+                                    'class': 'form-control select-stage',
+                                    'style': 'height: auto; padding: 0.375rem 0.75rem;'
+                                    }
                                     }) }}
                                     {# Supprimé l'icône <i class="fas fa-chevron-down"></i> ici #}
                                 </div>
@@ -64,7 +65,7 @@
                             </div>
                             <div class="form-group mb-3">
                                 <a href="{{ path('app_stages_new') }}" class="btn btn-info"
-                                   style="background-color: #17a2b8; border-color: #17a2b8; color: white;">
+                                    style="background-color: #17a2b8; border-color: #17a2b8; color: white;">
                                     <i class="fa fa-plus me-2"></i> Ajouter un nouveau stage
                                 </a>
                             </div>
@@ -83,11 +84,11 @@
 
                     <div class="col-12 mt-4 d-flex justify-content-between">
                         <a href="{{ path('app_stagiaires_index') }}" class="btn btn-secondary"
-                           style="background-color: #858796; border-color: #858796; color: white;">
+                            style="background-color: #858796; border-color: #858796; color: white;">
                             <i class="fa fa-arrow-left me-2"></i> Retour à la liste
                         </a>
                         <button type="submit" class="btn btn-primary"
-                                style="background-color: #4e73df; border-color: #4e73df; color: white;">
+                            style="background-color: #4e73df; border-color: #4e73df; color: white;">
                             <i class="fa fa-save me-2"></i> Ajouter
                         </button>
                     </div>
@@ -109,9 +110,11 @@
         background-position: right 0.75rem center;
         background-size: 1em;
     }
+
     .input-group {
         margin-bottom: 0;
     }
+
     .input-group-text {
         background-color: #f8f9fa;
         border-left: none;
@@ -126,7 +129,7 @@
             allowClear: true,
             width: '100%'
         });
-        $('form').on('submit', function() {
+        $('form').on('submit', function () {
             $('.select-stage').trigger('change');
         });
     });

@@ -31,16 +31,18 @@ class LivrablesType extends AbstractType
                             'maxSize' => '100M',
                             'mimeTypes' => [
                                 'application/pdf',
-                                'application/vnd.ms-powerpoint',
-                                'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-                                'application/msword',
-                                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                                'application/vnd.ms-powerpoint', // .ppt
+                                'application/vnd.openxmlformats-officedocument.presentationml.presentation', // .pptx
+                                'application/vnd.ms-excel', // .xls
+                                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', // .xlsx
+                                'application/msword', // .doc
+                                'application/vnd.openxmlformats-officedocument.wordprocessingml.document', // .docx
                                 'image/png',
                                 'image/jpeg',
-                                'application/zip', 
-                                'application/x-zip-compressed', 
+                                'application/zip',
+                                'application/x-zip-compressed',
                             ],
-                            'mimeTypesMessage' => 'Veuillez uploader un fichier valide (PDF, PPT, DOC, PNG, JPG, ZIP).',
+                            'mimeTypesMessage' => 'Veuillez uploader un fichier valide (PDF, PPT, XLS, XLSX, DOC, DOCX, PNG, JPG, ZIP).',
                         ]),
                     ]),
                 ],

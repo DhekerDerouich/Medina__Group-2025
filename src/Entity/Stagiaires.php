@@ -10,8 +10,12 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
+
 #[ORM\Entity(repositoryClass: StagiairesRepository::class)]
 #[UniqueEntity(fields: ['email'], message: 'Cet email est déjà utilisé.')]
+#[UniqueEntity(fields: ['cin'], message: 'Ce CIN est déjà utilisé.')]
+#[UniqueEntity(fields: ['telephone'], message: 'Ce numéro de téléphone est déjà utilisé.')]
+
 class Stagiaires
 {
     #[ORM\Id]
@@ -36,6 +40,7 @@ class Stagiaires
 
     #[ORM\Column]
     #[Assert\Positive(message: 'Le numéro de téléphone doit être un entier positif.')]
+    #[Assert\Length(min: 8, max: 8, exactMessage: 'Le téléphone doit contenir exactement {{ limit }} chiffres.')]
 
     private ?int $telephone = null;
 
