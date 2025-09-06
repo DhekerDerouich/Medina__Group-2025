@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle Évaluation{% endblock %}
+
+{% block body %}
+    {{ include('evaluation/_form.html.twig', {
+        'form': form,
+        'evaluation': evaluation,
+        'button_label': 'Enregistrer'
+    }) }}
+{% endblock %}

@@ -14,20 +14,28 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Knp\Component\Pager\PaginatorInterface;
 
 #[Route('/livrables')]
 final class LivrablesController extends AbstractController
 {
     #[Route('/', name: 'app_livrables_index')]
-    public function index(Request $request, LivrablesRepository $livrablesRepository): Response
+    public function index(Request $request, LivrablesRepository $livrablesRepository, PaginatorInterface $paginator): Response
     {
         $stageId = $request->query->get('stage_id');
 
+        $queryBuilder = $livrablesRepository->createQueryBuilder('l');
         if ($stageId) {
-            $livrables = $livrablesRepository->findBy(['stage' => $stageId]);
-        } else {
-            $livrables = $livrablesRepository->findAll();
+            $queryBuilder->where('l.stage = :stageId')
+                         ->setParameter('stageId', $stageId);
         }
+        $query = $queryBuilder->getQuery();
+
+        $livrables = $paginator->paginate(
+            $query,
+            $request->query->getInt('page', 1),
+            5// Items per page
+        );
 
         return $this->render('livrables/index.html.twig', [
             'livrables' => $livrables,
@@ -80,7 +88,6 @@ final class LivrablesController extends AbstractController
 
             $this->addFlash('success', 'Livrable ajouté avec succès.');
 
-            // Récupérer les livrables du stagiaire, triés par date_ajout décroissante
             $stagiaireLivrables = $livrablesRepository->findBy(['stagiaire' => $stagiaire], ['date_ajout' => 'DESC']);
 
             return $this->render('livrables/new.html.twig', [
@@ -90,7 +97,6 @@ final class LivrablesController extends AbstractController
             ]);
         }
 
-        // Pour la première visualisation ou si le formulaire n'est pas soumis
         $stagiaireLivrables = $livrablesRepository->findBy(['stagiaire' => $stagiaire], ['date_ajout' => 'DESC']);
 
         return $this->render('livrables/new.html.twig', [
@@ -169,21 +175,16 @@ final class LivrablesController extends AbstractController
             $this->addFlash('success', 'Livrable supprimé avec succès.');
         }
 
-        
         $referer = $request->request->get('referer');
 
-        
         if ($referer === 'app_livrables_new') {
-           
             $stagiaireId = $request->query->get('stagiaire_id') ?? $livrable->getStagiaire()?->getId();
             return $this->redirectToRoute('app_livrables_new', ['stagiaire_id' => $stagiaireId], Response::HTTP_SEE_OTHER);
         } elseif ($referer === 'app_livrables_index') {
-            
             $stageId = $request->query->get('stage_id');
             return $this->redirectToRoute('app_livrables_index', ['stage_id' => $stageId], Response::HTTP_SEE_OTHER);
         }
 
-        
         return $this->redirectToRoute('app_livrables_index', [], Response::HTTP_SEE_OTHER);
     }
 }

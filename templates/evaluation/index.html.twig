@@ -1,0 +1,239 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Évaluations des Stagiaires{% endblock %}
+
+{% block body %}
+<style>
+    body {
+        background-color: #f5f7fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding: 20px;
+        color: #333;
+    }
+
+    .header {
+        background-color: #1a2a44;
+        color: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    .evaluation-table {
+        background: #ffffff;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 15px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .table th {
+        background-color: #1a2a44;
+        color: #fff;
+        padding: 12px;
+        text-align: left;
+        border-bottom: 2px solid #e0e0e0;
+    }
+
+    .table td {
+        padding: 12px;
+        border-bottom: 1px solid #e0e0e0;
+        vertical-align: middle;
+    }
+
+    .badge {
+        padding: 6px 10px;
+        border-radius: 12px;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .excellent { background: #d4edda; color: #155724; }
+    .good { background: #cce5ff; color: #004085; }
+    .average { background: #fff3cd; color: #856404; }
+    .poor { background: #f8d7da; color: #721c24; }
+
+    .btn-action {
+        padding: 6px 12px;
+        font-size: 0.9rem;
+        border: 1px solid #ddd;
+        background: #fff;
+        cursor: pointer;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-action:hover {
+        background: #f0f0f0;
+        border-color: #ccc;
+    }
+
+    .remarque-cell {
+        max-width: 250px; /* Maintain a reasonable width */
+        word-wrap: break-word; /* Allow text to wrap */
+        word-break: break-word; /* Break long words if necessary */
+    }
+
+    .remarque-cell:hover {
+        background-color: #f8f9fa; /* Slight highlight on hover */
+        cursor: default;
+    }
+
+    .note-explanation {
+        font-size: 0.85em;
+        color: #666;
+        padding: 10px;
+        text-align: center;
+        background: #f8f9fa;
+        border-top: 1px solid #e0e0e0;
+        border-radius: 0 0 8px 8px;
+    }
+
+    .search-container {
+        margin-bottom: 20px;
+    }
+
+    .search-input {
+        width: 300px;
+        padding: 8px 12px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 0.95rem;
+    }
+
+    @media (max-width: 768px) {
+        .table th,
+        .table td {
+            font-size: 0.9rem;
+            padding: 8px;
+        }
+        .search-input {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        .remarque-cell {
+            max-width: 150px; /* Reduce width on mobile */
+        }
+    }
+</style>
+
+{% macro renderBadge(note) %}
+{% set labels = {
+    1: {'text': 'Insuffisant', 'class': 'poor'},
+    2: {'text': 'Moyen', 'class': 'average'},
+    3: {'text': 'Bien', 'class': 'good'},
+    4: {'text': 'Très bien', 'class': 'good'},
+    5: {'text': 'Excellent', 'class': 'excellent'}
+} %}
+<span class="badge {{ labels[note].class }}">{{ labels[note].text }}</span>
+{% endmacro %}
+
+<div class="container">
+    <div class="header">
+        <h2 class="mb-0">Évaluations des Stagiaires</h2>
+        <p class="mb-0">Gestion des performances des stagiaires</p>
+    </div>
+
+    <div class="search-container d-flex justify-content-between align-items-center mb-4">
+        <input type="text" class="search-input" id="searchInput" placeholder="Rechercher par nom ou stage...">
+    </div>
+
+    <div class="evaluation-table">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Stagiaire</th>
+                    <th>Stage</th>
+                    <th>Ponctualité</th>
+                    <th>Motivation</th>
+                    <th>Capacité</th>
+                    <th>Autonomie</th>
+                    <th>Compétence</th>
+                    <th>Travail en équipe</th>
+                    <th>Qualité du travail</th>
+                    <th>Remarque</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="evaluationTableBody">
+                {% for evaluation in evaluations %}
+                <tr>
+                    <td>{{ evaluation.stagiaire.nom }} {{ evaluation.stagiaire.prenom }}</td>
+                    <td>{{ evaluation.stage.titre }}</td>
+                    <td>{{ _self.renderBadge(evaluation.ponctualite) }}</td>
+                    <td>{{ _self.renderBadge(evaluation.motivation) }}</td>
+                    <td>{{ _self.renderBadge(evaluation.capacite) }}</td>
+                    <td>{{ _self.renderBadge(evaluation.autonomie) }}</td>
+                    <td>{{ _self.renderBadge(evaluation.competence) }}</td>
+                    <td>{{ _self.renderBadge(evaluation.equipe) }}</td>
+                    <td>{{ _self.renderBadge(evaluation.qualite) }}</td>
+                    <td class="remarque-cell">{{ evaluation.remarque|default('Aucune remarque') }}</td>
+                    <td>
+                        <a href="{{ path('app_evaluation_show', {'id': evaluation.id}) }}"
+                            class="btn btn-outline-primary btn-action">Voir</a>
+                        <a href="{{ path('app_evaluation_edit', {'id': evaluation.id}) }}"
+                            class="btn btn-outline-success btn-action">Modifier</a>
+                        <form method="post" action="{{ path('app_evaluation_delete', {'id': evaluation.id}) }}"
+                            style="display:inline-block" onsubmit="return confirm('Supprimer cette évaluation ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ evaluation.id) }}">
+                            <button class="btn btn-outline-danger btn-action">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="11" class="text-center text-muted">Aucune évaluation enregistrée</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="10" class="note-explanation">
+                        * La note est calculée en faisant la moyenne des 7 critères (sur 5 chacun), <br>
+                          puis en la convertissant sur 20 : (Moyenne / 5) × 20.<br><br>
+                        - Insuffisant -> 1<br>
+                        - Moyen -> 2<br>
+                        - Bien -> 3<br>
+                        - Très bien -> 4<br>
+                        - Excellent -> 5
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <div class="mt-4 text-center">
+        <p class="text-muted">Système d'évaluation - © {{ "now"|date('Y') }}</p>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('searchInput');
+        const tableBody = document.getElementById('evaluationTableBody');
+        const rows = tableBody.getElementsByTagName('tr');
+
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase().trim();
+
+            for (let row of rows) {
+                const stagiaireText = row.cells[0].textContent.toLowerCase();
+                const stageText = row.cells[1].textContent.toLowerCase();
+                if (stagiaireText.includes(searchTerm) || stageText.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

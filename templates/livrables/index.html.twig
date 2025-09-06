@@ -11,11 +11,10 @@
                     <h1 class="card-title">Liste des Livrables</h1>
 
                     <div class="d-flex justify-content-between align-items-center mb-3">
-                        <!--<a href="{{ path('app_livrables_new') }}" class="btn btn-primary">
+                        <!-- <a href="{{ path('app_livrables_new') }}" class="btn btn-primary">
                             <i class="fa fa-plus"></i> Ajouter un livrable
-                        </a>-->
+                        </a> -->
 
-                        <!-- Barre de recherche -->
                         <div class="col-md-4">
                             <div class="input-group mb-3">
                                 <input type="text" id="searchInput" class="form-control" placeholder="Rechercher..."
@@ -39,6 +38,7 @@
                                     <th>Fichiers</th>
                                     <th>Stagiaire</th>
                                     <th>Stage</th>
+                                    <th>Remarque</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
@@ -82,6 +82,13 @@
                                         <span class="text-muted">Non défini</span>
                                         {% endif %}
                                     </td>
+                                    <td class="remark-column">
+                                        {% if livrable.remarque is defined and livrable.remarque is not empty %}
+                                            <span class="remark-text" title="{{ livrable.remarque }}">{{ livrable.remarque|slice(0, 50) ~ (livrable.remarque|length > 50 ? '...' : '') }}</span>
+                                        {% else %}
+                                            <span class="text-muted">Aucune remarque</span>
+                                        {% endif %}
+                                    </td>
                                     <td>
                                         <div class="btn-group">
                                             <a href="{{ path('app_livrables_show', {'id': livrable.id}) }}"
@@ -104,17 +111,50 @@
                                 </tr>
                                 {% else %}
                                 <tr>
-                                    <td colspan="7" class="text-center">Aucun livrable trouvé</td>
+                                    <td colspan="8" class="text-center">Aucun livrable trouvé</td>
                                 </tr>
                                 {% endfor %}
                             </tbody>
                         </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="navigation mt-3">
+                        {{ knp_pagination_render(livrables) }}
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .remark-column {
+            max-width: 150px; /* Limite la largeur de la colonne */
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .remark-text {
+            display: inline-block;
+            width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .remark-text:hover {
+            overflow: visible;
+            white-space: normal;
+            position: absolute;
+            background: white;
+            border: 1px solid #ccc;
+            padding: 5px;
+            z-index: 1000;
+        }
+    </style>
+{% endblock %}
 
 {% block javascripts %}
 <script>

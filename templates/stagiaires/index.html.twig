@@ -17,14 +17,12 @@
                         </a>
 
                         <div class="d-flex align-items-center gap-2" style="width: 100%; justify-content: flex-end;">
-                            <!-- Tri à gauche du champ rechercher -->
                             <select id="statusFilter" class="form-select" style="width: 140px; padding: 0.375rem 1rem;">
                                 <option value="">Tous</option>
                                 <option value="actif">Actif</option>
                                 <option value="inactif">Inactif</option>
                             </select>
 
-                            <!-- Recherche -->
                             <div class="input-group" style="width: 220px;">
                                 <input type="text" id="searchInput" class="form-control" placeholder="Rechercher..."
                                     aria-label="Rechercher" aria-describedby="basic-addon2">
@@ -34,9 +32,6 @@
                                 </button>
                             </div>
                         </div>
-
-
-
                     </div>
 
                     <div class="table-responsive">
@@ -51,6 +46,8 @@
                                     <th>Stage associé</th>
                                     <th>Date Création</th>
                                     <th>Statut</th>
+                                    <th>Remarque</th>
+                                    <th>Note (/20)</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
@@ -83,6 +80,14 @@
                                         </span>
                                     </td>
                                     <td>
+                                        {% if stagiaire.evaluation %}
+                                            {{ stagiaire.evaluation.remarque|default('Aucune remarque') }}
+                                        {% else %}
+                                            <span class="text-muted">Aucune évaluation</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ stagiaire.note ? stagiaire.note|number_format(2) : 'N/A' }}</td>
+                                    <td>
                                         <div class="btn-group">
                                             <a href="{{ path('app_stagiaires_show', {'id': stagiaire.id}) }}"
                                                 class="btn btn-info btn-sm" title="Voir"
@@ -110,16 +115,26 @@
                                                     <i class="fa fa-trash"></i>
                                                 </button>
                                             </form>
+                                            <a href="{{ path('app_evaluation_new', {'stagiaire_id': stagiaire.id}) }}"
+                                                class="btn btn-secondary btn-sm" title="Évaluation"
+                                                style="background-color: #b9a465; border-color: #ffca28; color: white;">
+                                                <i class="fa fa-star"></i> Évaluation
+                                            </a>
                                         </div>
                                     </td>
                                 </tr>
                                 {% else %}
                                 <tr>
-                                    <td colspan="9" class="text-center">Aucun stagiaire enregistré</td>
+                                    <td colspan="11" class="text-center">Aucun stagiaire enregistré</td>
                                 </tr>
                                 {% endfor %}
                             </tbody>
                         </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="navigation mt-3">
+                        {{ knp_pagination_render(stagiaires) }}
                     </div>
                 </div>
             </div>
@@ -143,8 +158,6 @@
                 const rowText = row.textContent.toLowerCase().trim();
                 const statusCell = row.dataset.status;
 
-                console.log(`Row text: ${rowText}, Status: ${statusCell}, Search: ${searchTerm}, Filter: ${statusFilterValue}`); // Débogage
-
                 const searchMatch = !searchTerm || rowText.includes(searchTerm);
                 const statusMatch = !statusFilterValue || statusCell === statusFilterValue;
 
@@ -156,12 +169,10 @@
             });
         }
 
-        // Événements
         searchInput.addEventListener('input', performSearch);
         searchButton.addEventListener('click', performSearch);
         statusFilter.addEventListener('change', performSearch);
 
-        // Appliquer le filtre initial
         performSearch();
     });
 </script>

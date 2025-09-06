@@ -1,0 +1,234 @@
+{% block body %}
+<style>
+    .range-container {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+    }
+
+    .range-labels {
+        font-size: 0.9rem;
+        color: #6c757d;
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .form-range {
+        width: 100%;
+        height: 1.5rem;
+        padding: 0;
+        background: transparent;
+        -webkit-appearance: none;
+        accent-color: #007bff;
+    }
+
+    .form-range:focus {
+        outline: none;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+
+    .form-range::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 1.5rem;
+        height: 1.5rem;
+        background: #007bff;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .form-range::-webkit-slider-thumb:hover {
+        background: #0056b3;
+    }
+
+    .form-range::-moz-range-thumb {
+        width: 1.5rem;
+        height: 1.5rem;
+        background: #007bff;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        cursor: pointer;
+    }
+
+    .form-range::-moz-range-thumb:hover {
+        background: #0056b3;
+    }
+
+    .form-range::-webkit-slider-runnable-track {
+        background: #e9ecef;
+        height: 0.5rem;
+        border-radius: 0.25rem;
+    }
+
+    .form-range::-moz-range-track {
+        background: #e9ecef;
+        height: 0.5rem;
+        border-radius: 0.25rem;
+    }
+
+    .form-control.border-info:focus {
+        border-color: #17a2b8;
+        box-shadow: 0 0 0 0.2rem rgba(23, 162, 184, 0.25);
+    }
+</style>
+
+<div class="container-fluid mt-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10">
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="card-header bg-info text-white text-center py-3">
+                    <h2 class="h5 mb-0">Évaluation de {{ evaluation.stagiaire.nom }} {{ evaluation.stagiaire.prenom }}</h2>
+                </div>
+                <div class="card-body p-4">
+                    {{ form_start(form, {'attr': {'class': 'row g-4'}}) }}
+                    {{ form_errors(form) }}
+
+                    <!-- Colonne gauche pour les critères -->
+                    <div class="col-12 col-md-8">
+                        <div class="row gy-4">
+                            <div class="col-12">
+                                <div class="form-group mb-4">
+                                    {{ form_label(form.ponctualite, null, {'label_attr': {'class': 'form-label fw-bold text-dark'}}) }}
+                                    <div class="range-container">
+                                        {{ form_widget(form.ponctualite, {'attr': {'class': 'form-range w-100', 'min': 1, 'max': 5, 'step': 1, 'data-value': form.ponctualite.vars.value}}) }}
+                                        <div class="range-labels">
+                                            <span class="text-muted">Insuffisant</span>
+                                            <span class="text-muted">Moyen</span>
+                                            <span class="text-muted">Bien</span>
+                                            <span class="text-muted">Très bien</span>
+                                            <span class="text-muted">Excellent</span>
+                                        </div>
+                                    </div>
+                                    {{ form_errors(form.ponctualite, {'attr': {'class': 'text-danger'}}) }}
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group mb-4">
+                                    {{ form_label(form.motivation, null, {'label_attr': {'class': 'form-label fw-bold text-dark'}}) }}
+                                    <div class="range-container">
+                                        {{ form_widget(form.motivation, {'attr': {'class': 'form-range w-100', 'min': 1, 'max': 5, 'step': 1, 'data-value': form.motivation.vars.value}}) }}
+                                        <div class="range-labels">
+                                            <span class="text-muted">Insuffisant</span>
+                                            <span class="text-muted">Moyen</span>
+                                            <span class="text-muted">Bien</span>
+                                            <span class="text-muted">Très bien</span>
+                                            <span class="text-muted">Excellent</span>
+                                        </div>
+                                    </div>
+                                    {{ form_errors(form.motivation, {'attr': {'class': 'text-danger'}}) }}
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group mb-4">
+                                    {{ form_label(form.capacite, null, {'label_attr': {'class': 'form-label fw-bold text-dark'}}) }}
+                                    <div class="range-container">
+                                        {{ form_widget(form.capacite, {'attr': {'class': 'form-range w-100', 'min': 1, 'max': 5, 'step': 1, 'data-value': form.capacite.vars.value}}) }}
+                                        <div class="range-labels">
+                                            <span class="text-muted">Insuffisant</span>
+                                            <span class="text-muted">Moyen</span>
+                                            <span class="text-muted">Bien</span>
+                                            <span class="text-muted">Très bien</span>
+                                            <span class="text-muted">Excellent</span>
+                                        </div>
+                                    </div>
+                                    {{ form_errors(form.capacite, {'attr': {'class': 'text-danger'}}) }}
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group mb-4">
+                                    {{ form_label(form.autonomie, null, {'label_attr': {'class': 'form-label fw-bold text-dark'}}) }}
+                                    <div class="range-container">
+                                        {{ form_widget(form.autonomie, {'attr': {'class': 'form-range w-100', 'min': 1, 'max': 5, 'step': 1, 'data-value': form.autonomie.vars.value}}) }}
+                                        <div class="range-labels">
+                                            <span class="text-muted">Insuffisant</span>
+                                            <span class="text-muted">Moyen</span>
+                                            <span class="text-muted">Bien</span>
+                                            <span class="text-muted">Très bien</span>
+                                            <span class="text-muted">Excellent</span>
+                                        </div>
+                                    </div>
+                                    {{ form_errors(form.autonomie, {'attr': {'class': 'text-danger'}}) }}
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group mb-4">
+                                    {{ form_label(form.competence, null, {'label_attr': {'class': 'form-label fw-bold text-dark'}}) }}
+                                    <div class="range-container">
+                                        {{ form_widget(form.competence, {'attr': {'class': 'form-range w-100', 'min': 1, 'max': 5, 'step': 1, 'data-value': form.competence.vars.value}}) }}
+                                        <div class="range-labels">
+                                            <span class="text-muted">Insuffisant</span>
+                                            <span class="text-muted">Moyen</span>
+                                            <span class="text-muted">Bien</span>
+                                            <span class="text-muted">Très bien</span>
+                                            <span class="text-muted">Excellent</span>
+                                        </div>
+                                    </div>
+                                    {{ form_errors(form.competence, {'attr': {'class': 'text-danger'}}) }}
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group mb-4">
+                                    {{ form_label(form.equipe, null, {'label_attr': {'class': 'form-label fw-bold text-dark'}}) }}
+                                    <div class="range-container">
+                                        {{ form_widget(form.equipe, {'attr': {'class': 'form-range w-100', 'min': 1, 'max': 5, 'step': 1, 'data-value': form.equipe.vars.value}}) }}
+                                        <div class="range-labels">
+                                            <span class="text-muted">Insuffisant</span>
+                                            <span class="text-muted">Moyen</span>
+                                            <span class="text-muted">Bien</span>
+                                            <span class="text-muted">Très bien</span>
+                                            <span class="text-muted">Excellent</span>
+                                        </div>
+                                    </div>
+                                    {{ form_errors(form.equipe, {'attr': {'class': 'text-danger'}}) }}
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group mb-4">
+                                    {{ form_label(form.qualite, null, {'label_attr': {'class': 'form-label fw-bold text-dark'}}) }}
+                                    <div class="range-container">
+                                        {{ form_widget(form.qualite, {'attr': {'class': 'form-range w-100', 'min': 1, 'max': 5, 'step': 1, 'data-value': form.qualite.vars.value}}) }}
+                                        <div class="range-labels">
+                                            <span class="text-muted">Insuffisant</span>
+                                            <span class="text-muted">Moyen</span>
+                                            <span class="text-muted">Bien</span>
+                                            <span class="text-muted">Très bien</span>
+                                            <span class="text-muted">Excellent</span>
+                                        </div>
+                                    </div>
+                                    {{ form_errors(form.qualite, {'attr': {'class': 'text-danger'}}) }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Colonne droite pour la remarque -->
+                    <div class="col-12 col-md-4">
+                        <div class="form-group mb-4">
+                            {{ form_label(form.remarque, null, {'label_attr': {'class': 'form-label fw-bold text-info h5'}}) }}
+                            {{ form_widget(form.remarque, {'attr': {'class': 'form-control border-info', 'rows': 6, 'style': 'height: auto;'}}) }}
+                            {{ form_errors(form.remarque, {'attr': {'class': 'text-danger'}}) }}
+                        </div>
+                    </div>
+
+                    <div class="col-12 text-center mt-4">
+                        <a href="{{ path('app_stagiaires_index') }}" class="btn btn-outline-secondary me-3"
+                           style="color: #6c757d; border-color: #6c757d;">
+                            <i class="fa fa-arrow-left me-2"></i> Retour
+                        </a>
+                        <button type="submit" class="btn btn-primary"
+                                style="background-color: #007bff; border-color: #007bff; color: white;">
+                            <i class="fa fa-save me-2"></i> {{ button_label|default('Enregistrer') }}
+                        </button>
+                    </div>
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

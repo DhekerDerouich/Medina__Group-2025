@@ -10,15 +10,25 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Knp\Component\Pager\PaginatorInterface;
 
 #[Route('/stages')]
 final class StagesController extends AbstractController
 {
     #[Route(name: 'app_stages_index', methods: ['GET'])]
-    public function index(StagesRepository $stagesRepository): Response
+    public function index(StagesRepository $stagesRepository, PaginatorInterface $paginator, Request $request): Response
     {
+        $query = $stagesRepository->createQueryBuilder('s')
+            ->getQuery();
+
+        $stages = $paginator->paginate(
+            $query,
+            $request->query->getInt('page', 1),
+            10 // Items per page
+        );
+
         return $this->render('stages/index.html.twig', [
-            'stages' => $stagesRepository->findAll(),
+            'stages' => $stages,
         ]);
     }
 
@@ -54,7 +64,7 @@ final class StagesController extends AbstractController
     #[Route('/{id}/edit', name: 'app_stages_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Stages $stage, EntityManagerInterface $entityManager): Response
     {
-        $originalStagiaire = $stage->getStagiaire(); // Store original stagiaire
+        $originalStagiaire = $stage->getStagiaire();
         $form = $this->createForm(StagesType::class, $stage);
         $form->handleRequest($request);
 
@@ -62,7 +72,6 @@ final class StagesController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $newStagiaire = $form->get('stagiaire')->getData();
 
-            // Check if the new stagiaire already has a stage
             if ($newStagiaire && $newStagiaire !== $originalStagiaire) {
                 $existingStage = $newStagiaire->getStage();
                 if ($existingStage && $existingStage->getId() !== $stage->getId()) {
@@ -88,7 +97,6 @@ final class StagesController extends AbstractController
     public function delete(Request $request, Stages $stage, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete' . $stage->getId(), $request->getPayload()->getString('_token'))) {
-            // Dissociate the associated stagiaire before deleting the stage
             if ($stage->getStagiaire()) {
                 $stagiaire = $stage->getStagiaire();
                 $stagiaire->setStage(null);

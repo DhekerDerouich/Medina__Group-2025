@@ -78,6 +78,11 @@ class Stagiaires
     #[ORM\Column]
     private ?string $cin = null;
 
+    #[ORM\Column]
+    private ?float $note = null;
+   #[ORM\OneToOne(targetEntity: Evaluation::class, mappedBy: 'stagiaire', cascade: ['persist', 'remove'])]
+    private ?Evaluation $evaluation = null;
+
 
 
     public function __construct()
@@ -86,7 +91,19 @@ class Stagiaires
         $this->stages = new ArrayCollection();
         $this->dateCreation = new \DateTime(); 
     }
+    public function getEvaluation(): ?Evaluation
+    {
+        return $this->evaluation;
+    }
 
+    public function setEvaluation(?Evaluation $evaluation): self
+    {
+        $this->evaluation = $evaluation;
+        if ($evaluation && $evaluation->getStagiaire() !== $this) {
+            $evaluation->setStagiaire($this);
+        }
+        return $this;
+    }
 
     public function getId(): ?int
     {
@@ -235,6 +252,17 @@ class Stagiaires
     {
         $this->cin = $cin;
 
+        return $this;
+    }
+
+   public function getNote(): ?float
+    {
+        return $this->note;
+    }
+
+    public function setNote(?float $note): static
+    {
+        $this->note = $note;
         return $this;
     }
 

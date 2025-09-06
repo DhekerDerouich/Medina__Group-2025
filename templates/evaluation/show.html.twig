@@ -1,0 +1,173 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Évaluation{% endblock %}
+
+{% block body %}
+<style>
+    body {
+        background-color: #f5f7fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding: 20px;
+        color: #333;
+    }
+
+    .evaluation-card {
+        background: #ffffff;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 4px 6px rgba(167, 58, 58, 0.1);
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .evaluation-header {
+        background-color: #305ba1;
+        color: #fff;
+        padding: 15px;
+        border-radius: 6px 6px 0 0;
+        margin: -20px -20px 20px -20px;
+        text-align: center;
+        display: block; /* Ensure visibility */
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .table th {
+        width: 150px;
+        background-color: transparent;
+        color: #555;
+        padding: 10px;
+        font-weight: 600;
+        text-align: right;
+        vertical-align: top;
+    }
+
+    .table td {
+        padding: 10px;
+        color: #333;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+        border-radius: 4px;
+        text-decoration: none;
+        display: inline-block;
+        margin-right: 10px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        color: #fff;
+        border: 1px solid #6c757d;
+    }
+
+    .btn-secondary:hover {
+        background-color: #5a6268;
+        border-color: #5a6268;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        color: #fff;
+        border: 1px solid #007bff;
+    }
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+        border-color: #0056b3;
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+        color: #fff;
+        border: 1px solid #dc3545;
+    }
+
+    .btn-danger:hover {
+        background-color: #c82333;
+        border-color: #c82333;
+    }
+
+    @media (max-width: 768px) {
+        .evaluation-card {
+            margin: 0 10px;
+        }
+        .table th,
+        .table td {
+            font-size: 0.9rem;
+            padding: 8px;
+        }
+        .btn {
+            display: block;
+            margin-bottom: 10px;
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="evaluation-card">
+    <div class="evaluation-header">
+        <h2 class="mb-0">Détails de l'Évaluation</h2>
+    </div>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Stagiaire</th>
+                <td>{{ evaluation.stagiaire ? evaluation.stagiaire.nom ~ ' ' ~ evaluation.stagiaire.prenom : 'N/A' }}</td>
+            </tr>
+            <tr>
+                <th>Stage</th>
+                <td>{{ evaluation.stage ? evaluation.stage.titre : 'N/A' }}</td>
+            </tr>
+            <tr>
+                <th>Ponctualité</th>
+                <td>{{ evaluation.ponctualite }}</td>
+            </tr>
+            <tr>
+                <th>Motivation</th>
+                <td>{{ evaluation.motivation }}</td>
+            </tr>
+            <tr>
+                <th>Capacité</th>
+                <td>{{ evaluation.capacite }}</td>
+            </tr>
+            <tr>
+                <th>Autonomie</th>
+                <td>{{ evaluation.autonomie }}</td>
+            </tr>
+            <tr>
+                <th>Compétence</th>
+                <td>{{ evaluation.competence }}</td>
+            </tr>
+            <tr>
+                <th>Travail en équipe</th>
+                <td>{{ evaluation.equipe }}</td>
+            </tr>
+            <tr>
+                <th>Qualité</th>
+                <td>{{ evaluation.qualite }}</td>
+            </tr>
+            <tr>
+                <th>Remarque</th>
+                <td>{{ evaluation.remarque|default('Aucune remarque') }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="text-center mt-4">
+        <a href="{{ path('app_evaluation_index') }}" class="btn btn-secondary">Retour à la liste</a>
+        <a href="{{ path('app_evaluation_edit', {'id': evaluation.id}) }}" class="btn btn-primary">Modifier</a>
+        {{ include('evaluation/_delete_form.html.twig') }}
+    </div>
+</div>
+{% endblock %}

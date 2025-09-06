@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Evaluation{% endblock %}
+
+{% block body %}
+<div class="container-fluid mt-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10">
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="card-header bg-info text-white text-center py-3">
+                    <h2 class="h5 mb-0">Modifier l'Évaluation de {{ evaluation.stagiaire.nom }} {{
+                        evaluation.stagiaire.prenom }}</h2>
+                </div>
+                <div class="card-body p-4">
+                    {{ include('evaluation/_form.html.twig', {
+                    'form': form,
+                    'evaluation': evaluation,
+                    'button_label': 'Mettre à jour'
+                    }) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a href="{{ path('app_stagiaires_index') }}" class="btn btn-secondary mt-3">Retour à la liste</a>
+
+<form method="post" action="{{ path('app_evaluation_delete', {'id': evaluation.id}) }}"
+    onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette évaluation ?');" style="display: inline-block">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ evaluation.id) }}">
+    <button class="btn btn-danger"
+        style="background-color: #dc3545; border-color: #dc3545; color: white;">Supprimer</button>
+</form>{% endblock %}
