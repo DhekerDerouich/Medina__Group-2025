@@ -9,7 +9,7 @@
 
 [![PHP](https://img.shields.io/badge/PHP-Symfony-black?style=flat-square&logo=symfony&logoColor=white)](https://symfony.com/)
 [![MySQL](https://img.shields.io/badge/Database-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com/)
-[![HTML](https://img.shields.io/badge/Frontend-HTML%2FCSS-E34F26?style=flat-square&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![HTML](https://img.shields.io/badge/Frontend-HTML%2FCSS%2FJS-E34F26?style=flat-square&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![Status](https://img.shields.io/badge/Status-Terminé-28a745?style=flat-square)](https://github.com/)
 
 </div>
@@ -80,7 +80,7 @@ L'objectif principal est d'offrir un outil **centralisé, simple d'usage**, avec
 | Couche | Technologie |
 |--------|-------------|
 | **Backend** | PHP · Symfony Framework |
-| **Frontend** | HTML5 · CSS3 |
+| **Frontend** | HTML5 · CSS3 · JavaScript |
 | **Base de données** | MySQL · phpMyAdmin |
 | **Gestion de projet** | Trello (ToDo / Doing / Done) |
 | **Conception UML** | Diagramme de cas d'utilisation · Diagramme de classes · Diagramme de séquences |
@@ -190,7 +190,7 @@ symfony server:start
 
 <div align="center">
 
-**Développé par** dheker derouiche — **Médina Group**
+**Développé par** un stagiaire du Département IT — **Médina Group**
 
 _Stage réalisé en totale autonomie · Encadré par l'équipe IT de Médina Group_
 
